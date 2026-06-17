@@ -1,0 +1,147 @@
+:root {
+    --clr_listodd: rgb(230,230,230);
+    --clr_listeven: rgb(242,242,242);
+}
+
+main {
+    min-height: 60vh;
+}
+
+main a {
+    text-decoration: none;
+}
+
+.row_list_item {
+    padding: .5rem;
+}
+
+.row_list_item:nth-child(odd) {
+    background-color: var(--clr_listodd);
+}
+
+.row_list_item:nth-child(even) {
+    background-color: var(--clr_listeven);
+}
+
+.listtitle {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;                  
+    
+}
+
+.listtitle_item {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.btn_create {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.listfield_fields {
+    grid-area: fields;
+    display: grid;
+    grid-template-columns: 5% 18% 7% 72%;
+    grid-template-areas: "id type sequence slug";             
+    align-items:start;
+    max-height: 5vh;
+}
+
+.collectionlistfield_fields {
+    display: grid;
+    grid-template-columns: 6vw 10vw 60vw;
+    align-items: start;
+}
+
+@media (min-width: 1400px) {
+    .collectionlistfield_fields {
+        grid-template-columns: 3vw 4vw 30vw; 
+    }
+}
+
+.list_item_fields {
+    display: grid;
+    grid-template-columns: 90% 10%;
+    grid-template-areas: "fields buttons";              
+    align-items:start;
+    max-height: 5vh;
+    overflow: hidden;
+}
+
+.collectionlist_item_fields {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    align-items:start;
+    overflow: hidden;
+}
+
+@media (min-width: 1400px) {
+    .collectionlist_item_fields {
+        grid-template-columns: 90% 10%; 
+    }
+}
+
+.listfield_buttons {
+    grid-area: buttons;
+    display: flex;
+    flex-direction: row-reverse;
+    margin-right: 1rem;
+}
+
+.buttons_collectionlist {
+    display: flex;
+}
+
+.listbutton {
+    border: none;
+}
+
+.listfield_id {
+    grid-area: id;
+}
+
+.listfield_type {
+    grid-area: type;
+}
+
+.listfield_sequence {
+    grid-area: sequence;
+}
+
+.listfield_slug {
+    grid-area: slug;
+}
+
+.buttons_sectionslist {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.listheaderbutton {
+    border-radius: 15px;
+    border-style: solid;
+    font-size: 75%;
+    padding: 5px;
+    border-width: 1px;
+    box-shadow: 0 4px #999;
+}
+
+.listheaderbutton:hover {
+    background-color: #e1e7e1;
+}
+
+.listheaderbutton:active {
+    background-color: #e1e7e1;
+    box-shadow: 0 5px #999;
+    transform: translateY(4px);
+  }
+/* @media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {} */

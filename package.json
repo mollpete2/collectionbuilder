@@ -1,0 +1,88 @@
+{
+  "name": "collectionbuilder",
+  "version": "1.0.0",
+  "description": "",
+  "main": "electron/main.js",
+  "scripts": {
+    "postinstall": "npm rebuild",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon --inspect=0.0.0.0:9229 server.js",
+    "preelectron": "node electron/rebuild.js electron",
+    "electron": "node electron/launch.js",
+    "postelectron": "node electron/rebuild.js node",
+    "electron:build": "electron-builder"
+  },
+  "build": {
+    "appId": "de.mollekopf.collectionsbuilder",
+    "productName": "CollectionsBuilder",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": false,
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!.git/**",
+      "!TODO_*",
+      "!*.sqbpro",
+      "!*.ods"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  },
+  "keywords": [],
+  "author": {
+    "name": "Peter Mollekopf",
+    "email": "peter@mollekopf.de"
+  },
+  "homepage": "https://github.com/mollekopf/collectionsbuilder",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/translate": "^8.4.0",
+    "@types/blob-stream": "^0.1.33",
+    "@types/pdfmake": "^0.2.9",
+    "animejs": "^4.3.6",
+    "better-sqlite3": "^11.2.1",
+    "blob-stream": "^0.1.3",
+    "body-parser": "^1.20.2",
+    "bootstrap": "^5.3.3",
+    "deepl-node": "^1.21.0",
+    "docx": "^9.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.9",
+    "express": "^4.19.2",
+    "froala-editor": "^4.2.0",
+    "html-to-pdfmake": "^2.5.19",
+    "image-size": "^1.2.0",
+    "jsdom": "^25.0.1",
+    "list.js": "^2.3.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.9.3",
+    "officegen": "^0.6.4",
+    "pdfmake": "^0.2.15",
+    "reveal.js-appearance": "^1.3.4",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "sqlite3": "^5.0.2",
+    "sync-mysql": "^3.0.1",
+    "xmlhttprequest": "^1.8.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.8.1",
+    "nodemon": "^3.1.9"
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+    <head>
+        <%- include('../partials/head'); %>
+        <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+        <link href="/styles/liststyles.css" type="text/css" rel="stylesheet"> 
+        <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_popup_getdata.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_popup_getdata_secure.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_popup_getdata_spras.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_sections.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_sectiontexts.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_listsections.js"></script>
+        
+    </head>
+    <body class="container">
+        <header>
+            <%- include('../partials/header'); %>
+            <%- include('../partials/get_dialog_popup'); %>
+            <%- include('../partials/get_securedialog_popup'); %>
+            <div class="listtitle">
+                <div class="listtitle_item">
+                    <span class="listtitle_id">Section List</span>
+                    <span class="listtitle_autho"></span>
+                    <span class="listtitle_title"></span>
+                </div> 
+            </div>
+        </header>
+        <main> 
+        <script>populateMultiMessages(<%- JSON.stringify(mess) %>)</script>   
+        <!--     Buttons above List   -->
+        <div class="buttons_sectionslist">  
+            <div class="btn_create_collsect listheaderbutton">
+                <a href="/createsection?type=16&action=display" >Section Anlegen</a>
+            </div>
+            <!-- <div class="btn_create_header listheaderbutton">
+                <button id="createHeaderonDB" type="button">Überschrift auf DB anlegen</button> 
+            </div>
+            <div class="btn_create_shoutlink listheaderbutton">
+                <button id="createQuoteonDB" type="button" data-route="createsectionfromshoutlink">Quote auf DB anlegen</button>
+            </div>
+            <div class="btn_create_bibleverse listheaderbutton">
+                <button id="createBibleVerseonDB" type="button">Bibelvers auf DB anlegen</button> 
+            </div>
+            <div class="btn_create_comment listheaderbutton">
+                <button id="createCommentonDB" type="button">Kommentar auf DB anlegen</button> 
+            </div> -->
+            <div class="btn_create_header listheaderbutton">
+                <button type="button"  
+                        id="createHeaderonDB" 
+                        data-route="createsectionfromheader">Überschrift Anlegen</button>
+            </div>
+            <div class="btn_create_shoutlink listheaderbutton">
+                <button type="button"  
+                        id="createQuoteonDB" 
+                        data-route="createsectionfromshoutlink">Quote Anlegen</button>
+            </div>
+            <div class="btn_create_bibleverse listheaderbutton">
+                <button type="button"  
+                        id="createBibleVerseonDB" 
+                        data-route="createsectionfrombibleverse">Bibelvers Anlegen</button>
+            </div>
+            <div class="btn_create_comment listheaderbutton">
+                <button type="button"  
+                        id="createCommentonDB" 
+                        data-route="createsectionfromcomment">Kommentar Anlegen</button>
+            </div>
+        </div>
+        <!--     Filter Bar   -->
+        <div class="filter_sectionslist">
+            <input type="text" id="filter_id" class="filter_input" placeholder="ID">
+            <input type="text" id="filter_type" class="filter_input" placeholder="Type">
+            <input type="text" id="filter_gruppe" class="filter_input" placeholder="Kz Grp">
+            <input type="text" id="filter_slug" class="filter_input" placeholder="Title">
+        </div>
+        <!--     List Content   -->
+        <div class="list_content">
+            <% let cnt = 0 %>
+            <% sections.forEach(function(item) { %>
+                <% cnt = cnt + 1 %>
+                <div class="row_list_item" id="listitem_<%- item.id %>">
+                    <div class="list_item_fields">
+                        <a href='/displaysection/<%- item.id %>' class="listfield_fields">  
+                            <span class="listfield_id"><%- item.id %></span>
+                            <span class="listfield_gruppe"><%- item.gruppe %></span>
+                            <span class="listfield_type"><%- item.secttype %></span>
+                            <span class="listfield_slug"><%- item.slug %></span>
+                        </a>
+                        <span class="listfield_buttons">
+                            <button type="button" class="deletebutton listbutton popupsecure" name="delete_section" data-route="/deletesection/<%- item.id %>" data-listitem="<%- item.id %>" data-mainobject="section" data-subobject="Collection Section / Section Texts / Texts">
+                                <img class="listbuttons" name="delete_collections_section" src="/assets/images/muelleimer.svg" width="30px" height="30px">
+                            </button>
+                            <button type="button" class="buildbutton listbutton popupspras" name="build_word" data-route="/sectionbuildword/<%-item.id %>/" >
+                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                    width="24px" 
+                                    height="24px" 
+                                    viewBox="0 0 110.031 107.5">
+                                    <path d="M57.505 0h7.475v10c13.375.075 26.738-.138 40.101.075 2.85-.288 5.087 1.925 4.825 4.775.212 24.625-.05 49.262.125 73.887-.125 2.525.25 5.325-1.213 7.562-1.825 1.3-4.188 1.138-6.312 1.237-12.514-.061-25.014-.036-37.526-.036v10h-7.812c-19.024-3.475-38.1-6.662-57.162-10-.013-29.162 0-58.325 0-87.475C19.167 6.675 38.343 3.413 57.506 0z" fill="#2a5699"/>
+                                    <path d="M64.98 13.75h41.25v80H64.98v-10h32.5v-5h-32.5V72.5h32.5v-5h-32.5v-6.25h32.5v-5h-32.5V50h32.5v-5h-32.5v-6.25h32.5v-5h-32.5V27.5h32.5v-5h-32.5v-8.75zM25.83 35.837c2.375-.137 4.75-.237 7.125-.362 1.662 8.438 3.362 16.862 5.162 25.262 1.413-8.675 2.976-17.325 4.487-25.987 2.5-.087 5-.225 7.488-.375-2.825 12.112-5.3 24.325-8.388 36.362-2.088 1.088-5.213-.05-7.688.125-1.663-8.274-3.6-16.5-5.088-24.812-1.462 8.075-3.362 16.075-5.037 24.101-2.4-.125-4.812-.275-7.226-.438-2.074-11-4.512-21.925-6.449-32.95 2.137-.1 4.287-.188 6.425-.263 1.287 7.962 2.75 15.888 3.875 23.862 1.765-8.174 3.564-16.349 5.314-24.525z" fill="#fff"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="buildbutton listbutton popupspras" name="build_folio" data-route="/sectionbuildhtmlfolios/<%-item.id %>/">
+                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                width="24px" 
+                                height="24px" 
+                                viewBox="0 0 191.923 191.924">
+                                <g fill="#c88a4f">
+                                    <path d="M191.923 191.924V0H0v191.924h191.923zM172.48 19.442V172.48H19.442V19.442H172.48z"/>
+                                    <path d="M157.937 148.191V43.732h-123.9v104.459h123.9zm-47.582-60.726v-7.297h7.297v7.297h-7.297zM150.64 51.03v16.993H43.732V51.03H150.64zm-4.848 36.435h-24.341v-7.297h24.341v7.297zm-24.341 7.297h24.341v7.296h-24.341v-7.296zm-11.096 0h7.297v7.296h-7.297v-7.296zm7.297 14.545v7.297h-7.297v-7.297h7.297zm3.799 7.297v-7.297h24.341v7.297h-24.341zm-18.692-6.547c0 7.197-2.649 13.344-7.997 18.492-5.348 5.047-11.795 7.598-19.242 7.598-7.497 0-13.895-2.551-19.143-7.598-5.348-5.148-7.997-11.295-7.997-18.492 0-7.248 2.649-13.395 7.997-18.443 5.198-5.098 11.496-7.647 18.943-7.697v25.39h27.439v.75z"/>
+                                </g>
+                                </svg>
+                            </button>
+                            <button type="button" class="buildbutton listbutton popupspras" name="build_collection" data-route="/sectiondisplayhtml/<%-item.id %>/">
+                                <img class="listbuttons" name="build_collection" src="/assets/images/mauer-mit-kelle.svg" width="30px" height="30px">
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        </main>
+        <footer>
+            <%- include('../partials/footer'); %>
+        </footer>
+        <script>
+            $(document).ready(function () {
+                function filterSections() {
+                    var fId     = $('#filter_id').val().toLowerCase();
+                    var fGruppe = $('#filter_gruppe').val().toLowerCase();
+                    var fType   = $('#filter_type').val().toLowerCase();
+                    var fSlug   = $('#filter_slug').val().toLowerCase();
+                    $('.row_list_item').each(function () {
+                        var id     = $(this).find('.listfield_id').text().toLowerCase();
+                        var gruppe = $(this).find('.listfield_gruppe').text().toLowerCase();
+                        var type   = $(this).find('.listfield_type').text().toLowerCase();
+                        var slug   = $(this).find('.listfield_slug').text().toLowerCase();
+                        var show = id.includes(fId) && gruppe.includes(fGruppe) &&
+                                   type.includes(fType) && slug.includes(fSlug);
+                        $(this).toggle(show);
+                    });
+                }
+                $('.filter_input').on('input', filterSections);
+            });
+        </script>
+    </body>
+</html>

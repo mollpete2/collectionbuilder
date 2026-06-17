@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+    <head>
+        <%- include('../partials/head'); %>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+        <link href="/styles/formstyles_commentsheaders.css" type="text/css" rel="stylesheet"> 
+        <link href="/froala-editor/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
+        <script type="text/javascript" src="/froala-editor/js/froala_editor.pkgd.min.js"></script>
+        <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+        <!-- <script type="text/css" rel="stylesheet" href="/jquery-ui-1.13.3/jquery-ui.min.css"></script> -->
+        <script>        
+        // Editor 
+            FroalaEditor.DefineIcon('insertHTML', {NAME: 'plus', SVG_KEY: 'add'});
+            FroalaEditor.RegisterCommand('insertHTML', {
+                title: 'Opacity 20%',
+                focus: true,
+                undo: true,
+                refreshAfterCallback: true,
+                callback: function () {
+                    this.html.insert('<span class=\'blendout\'>' + getSelection() + '</span>');
+                    this.undo.saveStep();
+                    }
+            });
+        </script>
+        <script type="text/javascript" src="/javascripts/formroutines_collectionsections.js"></script>
+    </head>
+    <body class="container">
+        <header>
+            <%- include('../partials/header'); %>
+        </header>
+        <main> 
+            <%  var collid = collsect.collsect.collectionsId;
+                var collsectid = collsect.sections.id;
+                var sectauthorid;
+                var secttype;
+                var sectclass;
+                var textspras;
+            %>    
+            <div class="sub-menu">
+                <button class="submenubutton">
+                    <a href="/listcollsects/<%- collsect.collsect.collectionsId %>">zurück zur Listansicht</a>
+                </button> 
+            </div>
+            <div class="content_frame">
+                <form id="commentheaderform" class="form" method='POST'>
+                    <div class="grid_buttons buttons">
+                        <button type="submit" class="savebutton formbutton" name="save_commentheader" title="Legt die Section auf der DB an">
+                            <img  src="/assets/images/diskette_redirect.svg" width="48px" height="48px">
+                        </button>
+                    </div>    
+                    <div class="grid_collid">
+                        <label for="collid">Collection Id: </label>
+                        <select name="collid" id="collid" class="editable" disabled>
+                            <option value="">Choose an Id</option>
+                            <% selcoll.forEach(function(selitem) { %>
+                                <% if (selitem.id === collsect.collsect.collectionsId){ colltitle = selitem.slug; %>
+                                    <option value="<%- selitem.id %>" selected data-colltitle="<%- selitem.slug %>"><%- selitem.id %> <%- selitem.slug %></option>
+                                <% } else { %>  <option value="<%- selitem.id %>" data-colltitle="<%- selitem.slug %>"><%- selitem.id %> <%- selitem.slug %></option>
+                                <% }; %>
+                            <% }); %>
+                        </select>
+                        <input type="hidden" name="collid" value="<%- collid %>"/>
+                    </div>
+                    <div class="grid_sectid">
+                        <label for="sectid">Section Id: </label>
+                        <input name="sectid" id="sectid" type="text" value="<%- collsect.sections.id %>" class="keyfield" readonly>
+                    </div>
+                    <div class="grid_authorid">
+                        <label for="sectauthorid">Author Id: </label>
+                        <select name="sectauthorid" id="sectauthorid" class="editable" disabled>
+                            <option value="">Autor:</option>
+                            <% selauthors.forEach(function(selauth) { %>
+                                <% if (selauth.id === collsect.sections.authorid){ sectauthorid = selauth.id; %>
+                                    <option value="<%- selauth.id %>" selected ><%- selauth.slug %></option> 
+                                <% } else { %> <option value="<%- selauth.id %>" ><%- selauth.slug %></option> 
+                                <% }; %>
+                            <% }); %>
+                        </select>
+                        <input type="hidden" name="sectauthorid" value="<%- sectauthorid %>"/>
+                    </div>
+                    <div class="grid_typeid">
+                        <label for="secttype">Section Typ: </label>
+                        <select name="secttype" id="secttype"  class="editable" disabled>
+                            <option value="">Sec-Type:</option>
+                            <% sectypes.forEach(function(seltype) { %>
+                                <% if (seltype.id === collsect.sections.type){ secttype = seltype.id; %>
+                                    <option value="<%- seltype.id %>" selected ><%- seltype.type %></option> 
+                                <% } else { %> <option value="<%- seltype.id %>" ><%- seltype.type %></option> 
+                                <% }; %>
+                            <% }); %> 
+                        </select>
+                        <input type="hidden" name="secttype" value="<%- secttype %>"/>
+                    </div>
+                    <div class="grid_styleid">
+                        <label for="style">Section CSS-Klasse: </label>
+                        <input name="style" id="sectclass" type="text" value="<%- collsect.sections.style %>" class="editable" readonly>
+                    </div>
+                    <div class="grid_sprasid">
+                        <label for="textspras">Sprache: </label>
+                        <select name="textspras" id="textspras" class="keyfield">
+                            <option value="0">Sprache:</option>
+                            <% selspras.forEach(function(sellang) { %>
+                                <% if (sellang.id === spras){ textspras = spras %>
+                                    <option value="<%- sellang.id %>" selected ><%- sellang.spras %></option> 
+                                <% } else { %> <option value="<%- sellang.id %>" ><%- sellang.spras %></option> 
+                                <% }; %>
+                            <% }); %> 
+                        </select>
+                    </div>
+                    <div class="grid_gruppe">
+                        <label for="sectgruppe">Group: </label>
+                        <input name="sectgruppe" id="secgruppe" type="text" value="<%- collsect.sections.gruppe %>">
+                    </div>
+                    <div class="grid_sequence">
+                        <label for="sectsequence">Sequence: </label>
+                        <input name="sectsequence" id="sectsequence" type="text" value="<%- collsect.collsect.sequence %>">
+                    </div>
+                    <div class="grid_text">
+                        <label for="secttext">Section Text: </label>
+                        <textarea name="secttext" id="secttext" class="editable editor"></textarea>
+                    </div>
+                </form>
+            </div>
+            <script> 
+                var editor = new FroalaEditor('#secttext', {
+                        enter: FroalaEditor.ENTER_BR,
+                        toolbarInline: false,
+                        heightMin: 400,
+                        // Add the custom buttons in the toolbarButtons list, after the separator.
+                        toolbarButtons: [['undo', 'redo' ,'formatOL','formatUL','italic' ,'bold', 'underline', 'html', 'superscript', 'subscript','fontAwesome', 'paragraphFormat', 'align', 'outdent', 'indent'],['insertHTML']],
+                    }, 
+                ); 
+            </script>
+        </main>
+        <footer>
+            <%- include('../partials/footer'); %>
+        </footer>
+    </body>
+</html>

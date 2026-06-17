@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg width="297mm" height="210mm" viewBox="0 0 297 210" version="1.1" id="svg1286" sodipodi:docname="pyramid_wip_01.svg" inkscape:version="1.2.2 (b0a8486541, 2022-12-01)" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview id="namedview1288" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:document-units="mm" showgrid="false" showguides="true" inkscape:zoom="0.84096521" inkscape:cx="602.28413" inkscape:cy="269.92793" inkscape:window-width="1920" inkscape:window-height="1128" inkscape:window-x="0" inkscape:window-y="0" inkscape:window-maximized="1" inkscape:current-layer="layer1" />
+  <defs id="defs1283">
+    <inkscape:perspective sodipodi:type="inkscape:persp3d" inkscape:vp_x="0 : 105 : 1" inkscape:vp_y="0 : 1000 : 0" inkscape:vp_z="297 : 105 : 1" inkscape:persp3d-origin="148.5 : 70 : 1" id="perspective3539" />
+  </defs>
+  <g inkscape:label="Ebene 1" inkscape:groupmode="layer" id="layer1">
+    <g id="g7579" inkscape:label="faith">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 276.60399,155.35249 260.10305,138.31134 89.824751,159.96453 78.33692,179.86941 Z" id="path7573" sodipodi:nodetypes="ccccc" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 89.824749,159.96453 -51.7228,-46.19226 -17.255422,10.8676 57.490393,55.22954 z" id="path7575" />
+    </g>
+    <g id="g7587" inkscape:label="virtue">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 260.10305,138.31134 243.5114,121.17652 102.41222,138.31134 89.824749,159.96453 Z" id="path7581" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 102.41222,138.31134 -43.021062,-37.94718 -21.289209,13.40811 51.7228,46.19226 z" id="path7583" />
+    </g>
+    <g id="g7609" inkscape:label="knowledge">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 243.5114,121.17652 227.34186,105 114.40723,117.37062 102.41222,138.31134 Z" id="path7603" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 114.40723,117.37062 80.377286,87.146939 59.391158,100.36416 102.41222,138.31134 Z" id="path7605" />
+    </g>
+    <g id="g7617" inkscape:label="temperance">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 227.34186,105 213.40784,90.087425 124.58791,100.36416 114.40723,117.37062 Z" id="path7611" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 124.58791,100.36416 96.779407,76.816756 80.377286,87.146939 114.40723,117.37062 Z" id="path7613" />
+    </g>
+    <g id="g7625" inkscape:label="patience">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 213.40784,90.087425 201.7206,78.01757 l -68.48747,6.73354 -8.64522,15.61305 z" id="path7619" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 133.23313,84.75111 112.29936,67.042172 96.779407,76.816756 124.58791,100.36416 Z" id="path7621" />
+    </g>
+    <g id="g7633" inkscape:label="godliness">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 201.7206,78.01757 187.32942,63.155247 142.83915,68.106829 133.23313,84.75111 Z" id="path7627" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 142.83915,68.106829 129.13594,56.438363 112.29936,67.042172 133.23313,84.75111 Z" id="path7629" />
+    </g>
+    <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 144.98391,46.457189 23.24762,-2.368436 6.73237,6.154386 -23.04744,2.135489 z" id="path7651" />
+    <g id="g7641" inkscape:label="brotherlykindness">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 187.32942,63.155247 174.9639,50.243139 151.91646,52.378628 142.83915,68.106829 Z" id="path7635" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 151.91646,52.378628 -6.93255,-5.921439 -15.84797,9.981174 13.70321,11.668466 z" id="path7637" />
+    </g>
+    <g id="g7649" inkscape:label="lovegrace" transform="matrix(0.80016921,0,0,0.72562594,31.967711,8.9790646)">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 174.9639,50.243139 161.24437,36.216224 151.91646,52.378628 Z" id="path7643" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 151.91646,52.378628 9.32791,-16.162404 -16.26046,10.240965 z" id="path7645" />
+    </g>
+  </g>
+</svg>

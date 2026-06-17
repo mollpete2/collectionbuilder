@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="118.59772mm"
+   height="151.20544mm"
+   viewBox="0 0 118.59772 151.20544"
+   version="1.1"
+   class="copysheet"
+   id="svg841"
+   sodipodi:docname="copysheet1.svg"
+   inkscape:version="1.0.1 (3bc2e813f5, 2020-09-07)">
+  <metadata
+     id="metadata847">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs845" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1254"
+     inkscape:window-height="728"
+     id="namedview843"
+     showgrid="false"
+     inkscape:zoom="0.82766806"
+     inkscape:cx="224.12167"
+     inkscape:cy="285.74257"
+     inkscape:window-x="26"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="CopySheet" />
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="CopySheet"
+     stroke="#6B6C6E"
+     stroke-width="4"
+     fill="none"
+     fill-rule="evenodd"
+     transform="translate(-51.752323,-61.63905)">
+    <rect
+       id="rect833"
+       width="85.526245"
+       height="115.46043"
+       x="52.384823"
+       y="96.751572"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-opacity:1" />
+    <path
+       d="M 94.346142,90.604368 V 62.54107 l 75.102738,-0.26727 0.26727,121.60764 h -25.65787"
+       id="path857"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-opacity:1" />
+    <path
+       d="m 67.619189,118.4004 55.592061,-0.53454"
+       id="path859"
+       style="stroke:#000000;stroke-opacity:1" />
+    <path
+       d="m 67.619189,133.10022 55.592061,-0.53454"
+       id="path859-7"
+       style="stroke:#000000;stroke-opacity:1" />
+    <path
+       d="m 67.619189,149.1364 55.592061,-0.53454"
+       id="path859-7-6"
+       style="stroke:#000000;stroke-opacity:1" />
+    <path
+       d="m 67.619189,165.97438 55.592061,-0.53454"
+       id="path859-7-6-7"
+       style="stroke:#000000;stroke-opacity:1" />
+    <path
+       d="m 67.619189,182.54508 55.592061,-0.53454"
+       id="path859-7-6-7-5"
+       style="stroke:#000000;stroke-opacity:1" />
+  </g>
+</svg>

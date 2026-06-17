@@ -1,0 +1,261 @@
+:root {
+    --clr_listodd: rgb(230,230,230);
+    --clr_listeven: rgb(242,242,242);
+}
+
+main {
+    min-height: 60vh;
+}
+
+main a {
+    text-decoration: none;
+}
+
+
+.row_list_item {
+    padding: .5rem;
+}
+
+.row_list_item:nth-child(odd) {
+    background-color: var(--clr_listodd);
+}
+
+.row_list_item:nth-child(even) {
+    background-color: var(--clr_listeven);
+}
+
+.listtitle {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;     
+    font-size: x-large;
+    font-weight: bold;
+    border-top: solid;
+    border-bottom: solid;             
+    
+}
+
+.listtitle_item {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.btn_create {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.textslistfield_fields {
+    grid-area: fields;
+    display: grid;
+    grid-template-columns: 5% 5% 17% 72%;
+    grid-template-areas: "id type header text";             
+    align-items:start;
+    max-height: 5vh;
+}
+
+
+.listfield_fields {
+    grid-area: fields;
+    display: grid;
+    grid-template-columns: 8% 14% 8% 70%;
+    grid-template-areas: "id type sequence slug";             
+    align-items:start;
+    max-height: 5vh;
+}
+
+.collectionlistfield_fields {
+    display: grid;
+    grid-template-columns: 6vw 10vw 60vw;
+    align-items: start;
+}
+
+.collectionlistfield_buttons {
+    display: flex;
+    justify-content: end;
+}
+
+@media (min-width: 1400px) {
+    .collectionlistfield_fields {
+        grid-template-columns: 3vw 4vw 60vw; 
+    }
+}
+
+.list_content {
+    position: absolute;
+    overflow-y: scroll;
+    width: 68%;
+    height: 50%;
+}
+
+#list_content {
+    position: absolute;
+    overflow-y: scroll;
+    width: 68%;
+    height: 50%;
+}
+
+.textslist_content {
+    position: absolute;
+    overflow-y: scroll;
+    width: 80%;
+    height: 50%;
+}
+
+.list_item_fields {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    grid-template-areas: "fields buttons";              
+    align-items:start;
+    max-height: 5vh;
+    overflow: hidden;
+}
+
+.collectionlist_item_fields {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    align-items:center;
+    overflow: hidden;
+}
+
+@media (min-width: 1400px) {
+    .collectionlist_item_fields {
+        grid-template-columns: 85% 15%; 
+    }
+}
+
+.listfield_buttons {
+    grid-area: buttons;
+    display: flex;
+    flex-direction: row-reverse;
+    margin-left: 1rem;
+}
+
+.buttons_collectionlist {
+    display: flex;
+}
+
+.buttons_textslist {
+    display: flex;
+}
+
+.listbutton {
+    border: none;
+}
+
+.textslistfield_id {
+    grid-area: id;
+}
+
+.textslistfield_type {
+    grid-area: type;
+}
+
+.textslistfield_header {
+    grid-area: header;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.textslistfield_text {
+    grid-area: text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listfield_id {
+    grid-area: id;
+}
+
+.listfield_type {
+    grid-area: type;
+}
+
+.listfield_sequence {
+    grid-area: sequence;
+}
+
+.listfield_slug {
+    grid-area: slug;
+}
+
+.buttons_sectionslist {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.buttons_textslist {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.listheaderbutton {
+    border-radius: 15px;
+    border-style: solid;
+    font-size: 75%;
+    padding: 5px;
+    border-width: 1px;
+    box-shadow: 0 4px #999;
+}
+
+.listheaderbutton:hover {
+    background-color: #e1e7e1;
+}
+
+.listheaderbutton:active {
+    background-color: #e1e7e1;
+    box-shadow: 0 5px #999;
+    transform: translateY(4px);
+  }
+
+.listheaderbutton button {
+    border: none;
+    background: none;
+}  
+.filter_sectionslist {
+    display: grid;
+    grid-template-columns: 6.4% 12.2% 7.4% 71% 20%;
+    width: 68%;
+    padding: 0 .5rem;
+    margin-bottom: .5rem;
+    gap: 5px;
+}
+
+.filter_textslist {
+    display: grid;
+    grid-template-columns: 4.4% 10% 14% 90%;
+    width: 68%;
+    padding: 0 .5rem;
+    margin-bottom: .5rem;
+    gap: 5px;
+}
+
+.filter_collectionlist {
+    display: grid;
+    grid-template-columns: 5vw 10vw 37vw;
+    width: 68%;
+    padding: 0 .5rem;
+    margin-bottom: .5rem;
+    gap: 5px;
+}
+
+.filter_input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 5px;
+    font-size: 85%;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+/* @media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {} */

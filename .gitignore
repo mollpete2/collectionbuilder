@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+server.exe
+db/data.db
+*.sqbpro
+TODO_*.ods
+**/.DS_Store
+.claude/
+*.json.bak
+
+# Google Cloud / API Credentials – niemals committen!
+*credentials*.json
+oval-tuner-*.json

@@ -1,0 +1,225 @@
+.contentholder {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+article {
+    width: 66vw;
+}
+
+
+
+.collection_frame {
+    display: grid;
+    grid-template-columns: 5% 8% 35% 30% 20%;
+    grid-template-areas: "collid author slug cssfile buttons";            
+    align-items: center;
+    gap: 1em;
+}
+
+
+
+.title_frame {
+    display: grid;
+    grid-template-columns: 5% 8% 58% 25%;
+    grid-template-areas: "collid spras title buttons";
+    align-items: center;
+    gap: 1em;
+}
+
+.accheader {
+    display: flex;
+    border: solid 1px;
+    width: 100%;
+    margin-bottom: 1%;
+}
+
+.accheader_arrow {
+    flex: 0 0 1.5rem;
+}
+
+.accheader_content {
+    flex: 10;
+    display: grid;
+    grid-template-columns: 2% 2% 95%;
+    grid-template-areas: "id spras title"
+                         ;
+    grid-gap: .25rem;
+    font-size: .85rem;
+    align-content: center;
+}
+
+.accheader_gri_id {
+    grid-area: id;
+}
+
+.accheader_gri_spras {
+    grid-area: spras;
+}
+
+.accheader_gri_title {
+    grid-area: title;
+}
+
+.ui-accordion-header-collapsed .accheader_arrow:before {
+    font-family: "FontAwesome";
+    font-weight: 400;
+    content: "\f054";
+    color: var(--clr_bluedark);
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.ui-accordion-header-active .accheader_arrow:before {
+    font-family: "FontAwesome";
+    font-weight: 400;
+    content: "\f078";
+    color: var(--clr_bluedark);
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.gri_collectionid {
+    grid-area: collid;
+    display: flex;
+    flex-direction: column;
+}
+
+.gri_sprasid {
+    grid-area: spras;
+    display: flex;
+    flex-direction: column;
+}
+
+.gri_title {
+    grid-area: title;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.group_frame {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5rem;
+}
+
+.titleform {
+    margin-top: .3rem;
+    margin-bottom: .3rem;
+}
+
+.collection_frame label, .title_frame label {
+    font-size: 60%;
+}
+
+.collection_frame input, .title_frame input {
+    width: 100%;
+}
+
+.collection_frame select, .title_frame select {
+    width: 100%;
+}
+
+
+.titlebutton, .collectionbutton {
+    background: none;
+    border: none;
+}
+
+.titlebutton:not(:disabled){
+    cursor: pointer;
+}
+
+.titlebutton:disabled {
+    opacity: .2;
+}
+
+.collectionbutton:not(:disabled){
+    cursor: pointer;
+}
+
+.collectionbutton:disabled {
+    opacity: .2;
+}
+
+.gri_slug {
+    grid-area: slug;
+}
+
+.gri_cssfile {
+    grid-area: cssfile;
+}
+
+.gri_collectionbuttons {
+    grid-area: buttons;
+    justify-self: end;
+    align-self: end;
+}
+
+.gri_titlebuttons {
+    grid-area: buttons;
+    display: flex;
+    flex-direction: row;
+    justify-self: end;
+    align-self: end;
+}
+
+.gri_collid {
+    grid-area: collid;
+}
+
+.gri_authorid {
+    grid-area: author;
+}
+
+.buttons {
+    margin-top: 1vw;
+}
+
+.buttons > .shoutlink {
+    border: none;
+    background: none;
+}
+
+.buttons[title]{
+    position: relative;
+}
+.buttons[title]:before {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    background-color: var(--black);
+    color: var(--white);
+    height: 30px;
+    line-height: 30px;
+    border-radius: 5px;
+    padding: 0 15px;
+    content: attr(title);
+    white-space: nowrap;
+    display: none;
+}
+.buttons[title]:after {
+    position: absolute;
+    left: 15px;
+    top: -10px;
+    border-top: 7px solid var(--black);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    content: "";
+    display: none;
+}
+.buttons[title]:hover:after,
+.buttons[title]:hover:before {
+    display: block;
+}
+
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}

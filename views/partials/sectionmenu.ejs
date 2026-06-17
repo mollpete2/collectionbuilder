@@ -1,0 +1,79 @@
+<%  if (spras == 1){ 
+    var howto = 'How to';
+    var author = 'The Author';
+    var impressum = 'Imprint';
+    };
+    if (spras == 2){
+        var howto = 'Anleitung';
+    	var author = 'Der Autor';
+        var impressum = 'Impressum';
+    }
+%>
+
+<div class="hmcontent">
+    <menu class="menuheader">
+        <span class="headermenuitem sprachcontainer">
+            <% sprachen.forEach(function(sprache) { %>
+                <span class="sprachitem"><a href="/<%- sprache.spras %>"><img src="/assets/images/<%- sprache.flag %>" alt="<%- sprache.spras %>" width="50rem"></a></span>
+                <% if (sprache.spras === 'de') { %><span class="sprachitem"><a href="/<%- sprache.spras %>/pdf" target="_blank"><img src="/assets/images/pdf_deutsch.svg" alt="pdf_deutsch" width="25rem"></a></span>  <% } %>
+                <% if (sprache.spras === 'en') { %><span class="sprachitem"><a href="/<%- sprache.spras %>/pdf" target="_blank"><img src="/assets/images/pdf_englisch.svg" alt="pdf_deutsch" width="25rem"></a></span>  <% } %>
+                <% if (sprache.spras === 'fr') { %><span class="sprachitem"><a href="/<%- sprache.spras %>/pdf" target="_blank"><img src="/assets/images/pdf_franz.svg" alt="pdf_deutsch" width="25rem"></a></span>  <% } %>
+                <% } ) %> 
+        </span>
+        <span class="headermenuitem">
+            <a href="/howto/<%- collid %>/<%- spras %>"><%- howto %>  </a> |
+        </span> 
+        <span class="headermenuitem">
+            <a href="/author/<%- collid %>/<%- spras %>"><%- author %></a> |
+        </span>
+        <span class="headermenuitem">
+            <a href="/impressum/<%- collid %>/<%- spras %>"><%- impressum %></a>
+        </span>
+    </menu>
+    <menu class="menuitems">
+        <ul>
+        <% menu.forEach(function(menuitem) { %>
+        <li class="menuItem"><a href="#SEC<%- menuitem.sid %>_<%- menuitem.id %>"><span class="<%- menuitem.menutext_style %>"><%- menuitem.menutext %></span></a></li>
+        <% } ) %> 
+        </ul>
+    </menu>
+</div>
+
+<div id="hamburger" class="hamburger-icon-container">
+    <span class="hamburger-icon"></span>
+</div>
+
+<script>
+    const menu = document.querySelector(".hmcontent");
+    const menuItems = document.querySelectorAll(".menuItem");
+    // Klick-Funktion für #hamburger hinzufügen
+    document.getElementById('hamburger').addEventListener('click', navStatus);
+
+    menuItems.forEach( 
+        function(menuItem) { 
+            menuItem.addEventListener("click", navClose);
+        }
+    )
+
+    // Prüfen ob die Navigation geöffnet oder geschlossen ist
+    function navStatus() {
+    if (document.body.classList.contains('hamburger-active')) {
+    navClose();
+    } 
+    else {
+    navOpen();
+    }
+    }
+
+    // Wenn die Navi geschlossen wird, Klasse für »offen« entfernen
+    function navClose() {
+    document.body.classList.remove('hamburger-active');
+    menu.classList.remove("showMenu");
+    }
+
+    // Wenn die Navi geöffnet wird, Klasse für »geschlossen« entfernen
+    function navOpen() {
+    document.body.classList.add('hamburger-active');
+    menu.classList.add("showMenu");
+    }
+</script>

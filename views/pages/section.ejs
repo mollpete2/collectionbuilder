@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <%- include('../partials/head'); %>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_sections.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+    <link href="/froala-editor/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/froala-editor/js/froala_editor.pkgd.min.js"></script>
+    <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+    <!-- <script type="text/css" rel="stylesheet" href="/jquery-ui-1.13.3/jquery-ui.min.css"></script> -->
+    <script>
+        // Variable
+        
+       // Editor 
+        FroalaEditor.DefineIcon('insertHTML', {NAME: 'plus', SVG_KEY: 'add'});
+        FroalaEditor.RegisterCommand('insertHTML', {
+            title: 'Opacity 20%',
+            focus: true,
+            undo: true,
+            refreshAfterCallback: true,
+            callback: function () {
+                this.html.insert('<span class=\'blendout\'>' + getSelection() + '</span>');
+                this.undo.saveStep();
+                }
+        });
+    </script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getdata.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getsectiontexttranslatedata.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_collectionsections.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_sections.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_sectiontexts.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+</head>
+<body class="container">
+<header>
+    <%- include('../partials/header'); %>
+    <%- include('../partials/get_collectionsection_popup', {selcoll: selsections}); %>
+    <%- include('../partials/get_dialog_popup'); %>
+    <%- include('../partials/get_transdialog_popup'); %>
+</header>
+
+<main> 
+    <script>populateMultiMessages(<%- JSON.stringify(mess) %>)</script>   
+    <%  var sectid = sect.id;
+        var sectauthorid;
+        var sectquote;
+        var secttype;
+        var sectclass;
+    %>    
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listsections/#listitem_<%- sectid %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+   
+    <form id="form_section" method='POST'>
+        <div class="section_frame" data-id="<%- sectid %>" data-mode="<%- mode %>" data-db="<% if (mode === 'create'){%>0<%}else{%>1<%}; %>">
+            <!-- Button to submit the form -->
+            <div class="gri_sectionbuttons">
+                <span>
+                    <button type="button" class="savebutton sectionbutton" name="save_collection" onclick="updatesection('<%= mode %>')" disabled>
+                        <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+                <span>
+                    <button type="button" class="cancelbutton sectionbutton" name="cancel_collection" onclick="restoresectionsfields()" disabled>
+                        <img class="textbuttons" name="cancel_collection" src="/assets/images/cancel_button_1.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+                <span>
+                    <button type="button" class="translatebutton sectionbutton" name="translate_collection" onclick="translateSection(<%- sectid %>)">
+                        <img src="/assets/images/transsheet.svg" width="48px" height="48px">
+                    </button>
+                </span>
+                <span>
+                    <button type="button" class="updatebutton sectionbutton" name="update_collection" onclick="makesectionsfieldseditable()" >
+                        <img src="/assets/images/bleistift_2.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+            </div>    
+            <div class="gri_sectid">
+                <label for="sectid">SecId: </label>
+                <input name="sectid" id="sectid" type="text" value="<%- sect.id %>" class="keyfield" readonly required>
+            </div>
+            <div class="gri_authorid">
+                <label for="sectauthorid">Author Id: </label>
+                <select name="sectauthorid" id="sectauthorid" class="editable" inert required>
+                    <option value="">Autor:</option>
+                    <% selauthors.forEach(function(selauth) { %>
+                        <% if (selauth.id === sect.authorid){ sectauthorid = selauth.id; %>
+                            <option value="<%- selauth.id %>" selected ><%- selauth.slug %></option> 
+                        <% } else { %> <option value="<%- selauth.id %>" ><%- selauth.slug %></option> 
+                        <% }; %>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="gri_typeid">
+                <label for="secttype">Section Typ: </label>
+                <select name="secttype" id="secttype"  class="editable" inert required>
+                    <option value="">Sec-Type:</option>
+                    <% sectypes.forEach(function(seltype) { %>
+                        <% if (seltype.id === sect.type){ secttype = seltype.id; %>
+                            <option value="<%- seltype.id %>" selected ><%- seltype.type %></option> 
+                        <% } else { %> <option value="<%- seltype.id %>" ><%- seltype.type %></option> 
+                        <% }; %>
+                    <% }); %> 
+                </select>
+            </div>
+            <div class="gri_quoteid">
+                <label for="sectquote">Section Quote: </label>
+                <select name="sectquote" id="sectquote" class="editable" inert>
+                    <option value="">Copied-Quote:</option>
+                    <% selquotes.forEach(function(selquote) { %>
+                        <% if (selquote.qid === sect.copiedquote){ sectquote = selquote.qid; %>
+                            <option value="<%- selquote.qid %>" selected ><%- selquote.qid %> | <%- selquote.qsermonid %> | <%- selquote.qidext %> | <%- selquote.stitle.slice(0,50)  %></option> 
+                        <% } else { %> <option value="<%- selquote.qid %>" ><%- selquote.qid %> | <%- selquote.qsermonid %> | <%- selquote.qidext %> | <%- selquote.stitle.slice(0,50)  %></option> 
+                        <% }; %>
+                    <% }); %> 
+                </select>
+            </div>
+            <div class="gri_css">
+                <label for="style">Section CSS-Klasse (Gruppe): </label>
+                <input name="style" id="style" type="text" value="<%- sect.style %>" class="editable" readonly>
+            </div>
+            <div class="gri_sectgroup">
+                <label for="sectgruppe">Group (Y/N):</label>
+                <input name="sectgruppe" id="sectgruppe" type="text" value="<%- sect.gruppe %>" class="editable" readonly>
+            </div>
+            <div class="gri_slug">
+                <label for="sectslug">Slug:</label>
+                <input name="sectslug" id="sectslug" type="text" value="<%- sect.slug %>" class="editable" readonly>
+            </div>
+        </div> 
+    </form>   
+    <!--     Buttons above List   -->
+    <div class="buttons_sections">  
+        <div class="btn_create_header listheaderbutton">
+            <button type="button"  
+                    id="createHeaderonDB" 
+                    data-route="createTextFromHeader" 
+                    data-sectid="<%- sectid %>">Überschrift Anlegen</button>
+        </div>
+        <div class="btn_create_shoutlink listheaderbutton">
+            <button type="button"  
+                    id="createQuoteonDB" 
+                    data-route="createTextFromShoutlink" 
+                    data-sectid="<%- sectid %>">Quote Anlegen</button>
+        </div>
+        <div class="btn_create_bibleverse listheaderbutton">
+            <button type="button"  
+                    id="createBibleVerseonDB" 
+                    data-route="createTextFromBible" 
+                    data-sectid="<%- sectid %>">Bibelvers Anlegen</button>
+        </div>
+        <div class="btn_create_comment listheaderbutton">
+            <button type="button"  
+                    id="createCommentonDB" 
+                    data-route="createTextFromComment" 
+                    data-sectid="<%- sectid %>">Kommentar Anlegen</button>
+        </div>
+    </div>  
+        <!-- ab hier Texte (Bilder) -->
+        <%- include('../partials/sectiontexts', {sect: sect}); %>
+</main>
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+<script>document.addEventListener('DOMContentLoaded', addTextEventsAfterDocumentLoad() )</script>
+<script>handleAccordionSections(<%- sectid %>)</script>
+</body>
+</html>

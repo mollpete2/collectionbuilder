@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+    <head>
+        <%- include('../partials/head'); %>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_collectionbuilder.js"></script>
+        <link href="/styles/collections.css" type="text/css" rel="stylesheet"> 
+    </head>
+<body class="container sitetextcontainer">
+
+<header>
+    <%- include('../partials/sitemenu'); %>
+</header>
+
+<main>
+    <% text.forEach(function(txt) { %>
+        <section>
+            <div class="sitetextheader"><%- txt.header  %></div>
+            <div class="sitetext"><%- txt.text  %></div>
+        </section>
+    <% } ) %> 
+</main>
+
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+</body>
+</html>

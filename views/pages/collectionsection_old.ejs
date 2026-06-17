@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <%- include('../partials/head'); %>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_collectionsections.css" type="text/css" rel="stylesheet"> 
+    <link href="/froala-editor/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/froala-editor/js/froala_editor.pkgd.min.js"></script>
+    <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+    <!-- <script type="text/css" rel="stylesheet" href="/jquery-ui-1.13.3/jquery-ui.min.css"></script> -->
+    <script>
+        // Variable
+        
+       // Editor 
+        FroalaEditor.DefineIcon('insertHTML', {NAME: 'plus', SVG_KEY: 'add'});
+        FroalaEditor.RegisterCommand('insertHTML', {
+            title: 'Opacity 20%',
+            focus: true,
+            undo: true,
+            refreshAfterCallback: true,
+            callback: function () {
+                this.html.insert('<span class=\'blendout\'>' + getSelection() + '</span>');
+                this.undo.saveStep();
+                }
+        });
+    </script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_collectionsections.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+</head>
+<body class="container">
+<header>
+    <%- include('../partials/header'); %>
+    <%- include('../partials/get_collectionsection_popup', {selcoll: selsections}); %>
+</header>
+
+<main> 
+    <%  var collid = collsect.collsect.collectionsId;
+        var collsectid = collsect.collsect.sectionsId;
+        var colltitle;
+        var sectauthorid;
+        var sectquote;
+        var secttype;
+        var sectclass;
+    %>    
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listcollsects/<%- collsect.collsect.collectionsId %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+    <form id="form_collectionsection" method='POST'>
+        <div class="collection_frame" data-id="<%- collsectid %>" data-mode="<%- mode %>" data-db="<% if (mode === 'create'){%>0<%}else{%>1<%}; %>">
+            <!-- Button to submit the form -->
+            <div class="gri_collectionbuttons">
+                <span>
+                    <button type="button" class="savebutton collectionbutton" name="save_collection" onclick="updatecollectionsection('<%= mode %>')" disabled>
+                        <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+                <span>
+                    <button type="button" class="cancelbutton collectionbutton" name="cancel_collection" onclick="restorecollectionfields()" disabled>
+                        <img class="textbuttons" name="cancel_collection" src="/assets/images/cancel_button_1.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+                <span>
+                    <button type="button" class="createtextbutton collectionbutton" name="create_collection" onclick="createNewGroupItem('<%- collsectid %>')" <% if (mode === 'create'){ %>disabled <%} %>>
+                        <img  src="/assets/images/create.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+                <span>
+                    <button type="button" class="translatebutton collectionbutton" name="translate_collection" onclick="translateSection(<%- collsectid %>)">
+                        <img src="/assets/images/transsheet.svg" width="48px" height="48px">
+                    </button>
+                </span>
+                <span>
+                    <button type="button" class="updatebutton collectionbutton" name="update_collection" onclick="makecollectionfieldseditable()" >
+                        <img src="/assets/images/bleistift_2.svg" width="48px" height="48px">
+                    </button>
+                </span> 
+            </div>    
+            <div class="gri_collid">
+                <label for="collid">Collection Id: </label>
+                <select name="collid" id="collid" class="editable" disabled required>
+                        <option value="">Choose an Id</option>
+                    <% selcoll.forEach(function(selitem) { %>
+                        <% if (selitem.id === collsect.collsect.collectionsId){ colltitle = selitem.slug; %>
+                            <option value="<%- selitem.id %>" selected data-colltitle="<%- selitem.slug %>"><%- selitem.id %> <%- selitem.slug %></option>
+                        <% } else { %>  <option value="<%- selitem.id %>" data-colltitle="<%- selitem.slug %>"><%- selitem.id %> <%- selitem.slug %></option>
+                        <% }; %>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="gri_sectid">
+                <label for="sectid">SecId: </label>
+                <input name="sectid" id="sectid" type="text" value="<%- collsect.sections.id %>" class="keyfield" readonly required>
+            </div>
+            <div class="gri_authorid">
+                <label for="sectauthorid">Author Id: </label>
+                <select name="sectauthorid" id="sectauthorid" class="editable" disabled required>
+                    <option value="">Autor:</option>
+                    <% selauthors.forEach(function(selauth) { %>
+                        <% if (selauth.id === collsect.sections.authorid){ sectauthorid = selauth.id; %>
+                            <option value="<%- selauth.id %>" selected ><%- selauth.slug %></option> 
+                        <% } else { %> <option value="<%- selauth.id %>" ><%- selauth.slug %></option> 
+                        <% }; %>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="gri_typeid">
+                <label for="secttype">Section Typ: </label>
+                <select name="secttype" id="secttype"  class="editable" disabled required>
+                    <option value="">Sec-Type:</option>
+                    <% sectypes.forEach(function(seltype) { %>
+                        <% if (seltype.id === collsect.sections.type){ secttype = seltype.id; %>
+                            <option value="<%- seltype.id %>" selected ><%- seltype.type %></option> 
+                        <% } else { %> <option value="<%- seltype.id %>" ><%- seltype.type %></option> 
+                        <% }; %>
+                    <% }); %> 
+                </select>
+            </div>
+            <div class="gri_sequence">
+                <label for="sectsequence">Section Sequence: </label>
+                <input name="sectsequence" id="sectsequence" type="text" value="<%- collsect.collsect.sequence %>" class="editable" readonly>
+            </div>
+            <div class="gri_quoteid">
+                <label for="sectquote">Section Quote: </label>
+                <select name="sectquote" id="sectquote" class="editable" disabled>
+                    <option value="">Copied-Quote:</option>
+                    <% selquotes.forEach(function(selquote) { %>
+                        <% if (selquote.qid === collsect.sections.copiedquote){ sectquote = selquote.qid; %>
+                            <option value="<%- selquote.qid %>" selected ><%- selquote.qid %> | <%- selquote.qsermonid %> | <%- selquote.qidext %> | <%- selquote.stitle.slice(0,50)  %></option> 
+                        <% } else { %> <option value="<%- selquote.qid %>" ><%- selquote.qid %> | <%- selquote.qsermonid %> | <%- selquote.qidext %> | <%- selquote.stitle.slice(0,50)  %></option> 
+                        <% }; %>
+                    <% }); %> 
+                </select>
+            </div>
+            <div class="gri_css">
+                <label for="style">Section CSS-Klasse: </label>
+                <input name="style" id="style" type="text" value="<%- collsect.sections.style %>" class="editable" readonly>
+            </div>
+            <div class="gri_sectgroup">
+                <label for="sectgruppe">Group (Y/N): </label>
+                <input name="sectgruppe" id="sectgruppe" type="text" value="<%- collsect.sections.gruppe %>" class="editable" readonly>
+            </div>
+            <div class="gri_slug">
+                <label for="sectslug">Slug: </label>
+                <input name="sectslug" id="sectslug" type="text" value="<%- collsect.sections.slug %>" class="editable" readonly>
+            </div>
+        </div> 
+    </form>       
+        <!-- ab hier Texte (Bilder) -->
+        <%- include('../partials/texts', {collsect: collsect}); %>
+</main>
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+<script>
+    let sel = document.getElementById('collid');
+    sel.addEventListener ("change", function () {
+       let show = document.getElementById('colltitle');
+       let nummer = this.selectedIndex;
+       let colltitle = this.options[nummer].dataset.colltitle;
+       show.value = colltitle;
+    });
+</script>
+<script>document.addEventListener('DOMContentLoaded', addEventsAfterDocumentLoad() )</script>
+</body>
+</html>

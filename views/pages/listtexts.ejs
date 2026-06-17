@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+    <head>
+        <%- include('../partials/head'); %>
+        <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+        <link href="/styles/liststyles.css" type="text/css" rel="stylesheet"> 
+        <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_popup_getdata.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_sections.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+        <script type="text/javascript" src="/javascripts/formroutines_listsections.js"></script>
+        
+    </head>
+    <body class="container">
+        <header>
+            <%- include('../partials/header'); %>
+            <%- include('../partials/get_dialog_popup'); %>
+            <div class="listtitle">
+                <div class="listtitle_item">
+                    <span class="listtitle_id">Texts List</span>
+                    <span class="listtitle_autho"></span>
+                    <span class="listtitle_title"></span>
+                </div> 
+            </div>
+        </header>
+        <main> 
+        <script>populateMultiMessages(<%- JSON.stringify(mess) %>)</script>   
+        <!--     Buttons above List   -->
+        <div class="buttons_textslist">  
+            <div class="btn_create_text listheaderbutton">
+                <a href="/createtext?type=16&action=display" >Text Anlegen</a>
+            </div>
+            <div class="btn_create_header listheaderbutton">
+                <button id="createHeaderonDB" type="button">Überschrift auf DB anlegen</button> 
+            </div>
+            <div class="btn_create_shoutlink listheaderbutton">
+                <button id="createQuoteonDB" type="button" data-route="createtextfromshoutlink">Quote auf DB anlegen</button>
+            </div>
+            <div class="btn_create_bibleverse listheaderbutton">
+                <button id="createBibleVerseonDB" type="button">Bibelvers auf DB anlegen</button> 
+            </div>
+            <div class="btn_create_comment listheaderbutton">
+                <button id="createCommentonDB" type="button">Kommentar auf DB anlegen</button> 
+            </div>
+        </div>
+        <!--     Filter Bar   -->
+        <div class="filter_textslist">
+            <input type="text" id="filter_id" class="filter_input" placeholder="ID">
+            <input type="text" id="filter_type" class="filter_input" placeholder="Type">
+            <input type="text" id="filter_header" class="filter_input" placeholder="Header">
+            <input type="text" id="filter_text" class="filter_input" placeholder="Text">
+        </div>
+        <!--     List Content   -->
+        <div class="textslist_content">
+            <% let cnt = 0 %>
+            <% texts.forEach(function(item) { %>
+                <% cnt = cnt + 1 %>
+                <div class="row_list_item" id="listitem_<%- item.id %>">
+                    <div class="list_item_fields">
+                        <a href='/displaytext/<%- item.id %>' class="textslistfield_fields">  
+                            <span class="textslistfield_id"><%- item.id %></span>
+                            <span class="textslistfield_type"><%- item.type %></span>
+                            <span class="textslistfield_header"><%- item.header %></span>
+                            <span class="textslistfield_text"><%- item.text %></span>
+                        </a>
+                        <span class="listfield_buttons">
+                            <button type="button" class="deletebutton listbutton" name="delete_text" onclick="deleteText(<%- item.id %>,<%- cnt %>)">
+                                <img class="listbuttons" name="delete_text" src="/assets/images/muelleimer.svg" width="30px" height="30px">
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        </main>
+        <footer>
+            <%- include('../partials/footer'); %>
+        </footer>
+        <script>
+            $(document).ready(function () {
+                function filterTexts() {
+                    var fId     = $('#filter_id').val().toLowerCase();
+                    var fType   = $('#filter_type').val().toLowerCase();
+                    var fHeader = $('#filter_header').val().toLowerCase();
+                    var fText   = $('#filter_text').val().toLowerCase();
+                    $('.row_list_item').each(function () {
+                        var id     = $(this).find('.textslistfield_id').text().toLowerCase();
+                        var type   = $(this).find('.textslistfield_type').text().toLowerCase();
+                        var header = $(this).find('.textslistfield_header').text().toLowerCase();
+                        var text   = $(this).find('.textslistfield_text').text().toLowerCase();
+                        var show = id.includes(fId) && type.includes(fType) &&
+                                   header.includes(fHeader) && text.includes(fText);
+                        $(this).toggle(show);
+                    });
+                }
+                $('.filter_input').on('input', filterTexts);
+            });
+        </script>
+    </body>
+</html>

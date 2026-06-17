@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_getcollsects.css" type="text/css" rel="stylesheet"> 
+    <script type="text/javascript" src="/javascripts/formroutines_collectionsections.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+</head>
+<body class="container">
+    <header>
+        <%- include('../partials/header'); %>
+        <div class="head1">Collection Section übersetzen</div>
+    </header>
+    <main>
+        <% if (sprachenrc === 8 ) {%> <script> populateMessage('<%- rc %>','<%- error %>','<%- message %>');</script> <%}; %>
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listcollsects/<%- collid %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+    <div class="contentholder">
+        <form method='POST' id="sectionform" class="sectionformular"> 
+            <div id="collection_frame" class="inputfield flex1 .grid_area_collid"> 
+                <label for="collid">CollId</label>
+                <input name='collid' type='search' id="collid" list="SelCollections" value="<%- collId %>" required> 
+                <datalist id="SelCollections">
+                    <% if (collectionsrc === 0){ %> 
+                        <% collections.forEach(function(selcollection) { %>
+                            <option data-id="<%- selcollection.id %>" id="<%- selcollection.id %>" value="<%- selcollection.id  %>"><%- selcollection.id  %>-<%- selcollection.slug %></option> 
+                        <% }); %> 
+                    <% } %>   
+                </datalist>
+            </div>
+            <div id="spras_frame" class="inputfield flex1 grid_area_spras"> 
+                <label for="spras">Sprache</label>
+                <input name='spras' type='search' id="spras" list="SelSprachen" required> 
+                <datalist id="SelSprachen">
+                    <% if (sprachenrc === 0){ %> 
+                        <% sprachen.forEach(function(selsprache) { %>
+                            <option data-id="<%- selsprache.id %>" id="<%- selsprache.id %>" value="<%- selsprache.id %>"><%- selsprache.id  %>-<%- selsprache.spras  %></option> 
+                        <% }); %> 
+                    <% } %>   
+                </datalist>
+            </div>
+            <div id="section_frame" class="inputfield flex5 grid_area_section"> 
+                <label for="section">SectId</label>
+                <input name='section' type='search' id="section" list="SelSection" value="<%- sectId %>" required> 
+                <datalist id="SelSection">
+
+                </datalist>
+            </div>
+            
+            <div class="sectionform grid_area_buttons buttons">
+                <button type="button" class="savebutton sectionform" name="save_sectiontranslation" onclick="translateCollectionSection('EDIT')" title="Übersetzt eine Section und springt in den EDIT-Mode">
+                    <img  src="/assets/images/diskette_redirect.svg" width="48px" height="48px">
+                </button>
+                <button type="button" class="savebutton sectionform" name="save_sectiontranslation" onclick="translateCollectionSection(null)" title="Übersetzt eine Section und bleibt auf der Maske">
+                    <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                </button>
+            </div>
+        </form>
+    </div>
+    <script>document.addEventListener('DOMContentLoaded', addEventsAfterTranslationFormLoad() )</script>
+    </main>
+    <footer>
+        <%- include('../partials/footer'); %> 
+    </footer>
+</body>
+</html>

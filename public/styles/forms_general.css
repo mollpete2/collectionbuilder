@@ -1,0 +1,130 @@
+/* ~~ Die Reihenfolge der Stildefinitionen für die Hyperlinks der Site, einschließlich der Gruppe der Selektoren zum Erzeugen des Hover-Effekts, muss erhalten bleiben. ~~ */
+a {
+    text-decoration: none;
+}
+ 
+a:link {
+color: black;
+text-decoration: none; /* Sofern Ihre Hyperlinks nicht besonders hervorgehoben werden sollen, empfiehlt es sich, zur schnellen visuellen Erkennung Unterstreichungen zu verwenden. */
+}
+
+a:visited {
+color: black;
+text-decoration: none;
+}
+
+a:hover {
+color: var(--clr_bluelight);
+}
+
+a:focus {
+color: var(--clr_bluelight);
+}
+
+#message {
+    height: 10vh;
+}
+
+.flex5 {
+    flex: 5;
+}
+
+.flex3 {
+    flex: 3;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+.green {
+    color: white;
+    background-color: green;
+}
+
+.red {
+    color: white;
+    background-color: red;
+}
+
+.yellow {
+    color: white;
+    background-color: rgb(255, 136, 0)
+}
+
+.sub-menu {
+    margin-bottom: 1rem;
+}
+
+.submenubutton {
+    border-radius: 15px;
+    border-style: solid;
+    font-size: 75%;
+    padding: 5px;
+    border-width: 1px;
+    box-shadow: 0 4px #999;
+  }
+
+  .submenubutton:hover {
+    background-color: #e1e7e1;
+}
+
+.submenubutton:active {
+    background-color: #e1e7e1;
+    box-shadow: 0 5px #999;
+    transform: translateY(4px);
+  }
+
+  .buttons[title]{
+    position: relative;
+}
+
+.buttons[title]:before {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    background-color: var(--black);
+    color: var(--white);
+    height: 30px;
+    line-height: 30px;
+    border-radius: 5px;
+    padding: 0 15px;
+    content: attr(title);
+    white-space: nowrap;
+    display: none;
+}
+.buttons[title]:after {
+    position: absolute;
+    left: 15px;
+    top: -10px;
+    border-top: 7px solid var(--black);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    content: "";
+    display: none;
+}
+.buttons[title]:hover:after,
+.buttons[title]:hover:before {
+    display: block;
+}
+
+.head1 {
+    margin-bottom: 1rem;
+    font-size: larger;
+    font-style: italic;
+    font-weight: bolder;
+    color: gray;
+}
+/* Abschnittsformatierungen */
+main {
+    min-height: 75vh;
+}
+
+/* Cursor */
+.cursorwait {
+    cursor: wait;
+}
+
+.cursordefault {
+    cursor: default;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<head>
+    <%- include('../partials/head'); %>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_collection.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+    <!-- <script type="text/css" rel="stylesheet" href="/jquery-ui-1.13.3/jquery-ui.min.css"></script> -->
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_collectionform.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getdata_colltitle.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getcss_foliobgrimg.js"></script>
+    
+</head>
+<body class="container">
+<header>
+    <%- include('../partials/header'); %>
+    <%- include('../partials/get_colltitledialog_popup'); %>
+    <%- include('../partials/get_cssdialog_popup'); %>
+    <div class="head1">Pflege Collection</div>
+</header>
+
+<main> 
+    <%  var collid = collection.data.id;
+        var colltitle;
+        var authorid;
+        var titlespras;
+        var cnttitle = 0;
+    %>    
+    <article> 
+        <div class="sub-menu">
+            <button class="submenubutton">
+                <a href="/listcollections">zurück zur Listansicht</a>
+            </button> 
+        </div>
+        <form id="form_collection" method='POST'>
+            <div class="collection_frame" data-id="<%- collid %>" data-mode="<%- mode %>">
+                <!-- Button to submit the form -->
+                <div class="gri_collectionbuttons">
+                    <span>
+                        <button type="button" class="savebutton collectionbutton" name="save_collection" onclick="updatecollection('<%- collid %>','<%= mode %>')" disabled>
+                            <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="cancelbutton collectionbutton" name="cancel_collection" onclick="restorecollectionfields()" disabled>
+                            <img class="textbuttons" name="cancel_collection" src="/assets/images/cancel_button_1.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" id="createcolltitlebutton" class="collectionbutton" name="save_collection" >
+                            <img  src="/assets/images/create.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="updatebutton collectionbutton" name="update_collection" onclick="makecollectionfieldseditable()" >
+                            <img src="/assets/images/bleistift_2.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                </div>    
+                <div class="gri_collid">
+                    <label for="collid">Collection Id: </label>
+                    <input name="collid" id="collid" class="keyfieldid" readonly value="<%- collection.data.id %>">
+                    <!-- <input type="hidden" name="collid" value="<%- colltitle %>"/> -->
+                </div>
+                <div class="gri_authorid">
+                    <label for="authorid">Author Id: </label>
+                    <select name="authorid" id="authorid" class="editable" disabled>
+                        <option value="">Autor:</option>
+                        <% selauthors.forEach(function(selauth) { %>
+                            <% if (selauth.id === collection.data.author){ authorid = selauth.id; %>
+                                <option value="<%- selauth.id %>" selected ><%- selauth.slug %></option> 
+                            <% } else { %> <option value="<%- selauth.id %>" ><%- selauth.slug %></option> 
+                            <% }; %>
+                        <% }); %>
+                    </select>
+                    <!-- <input type="hidden" name="authorid" value="<%- authorid %>"/> -->
+                </div>
+                <div class="gri_cssfile">
+                    <label for="cssfile">CSS File: </label>
+                    <div class="search-container">
+                        <input name="cssfile" id="filecss" class="editable search-box" placeholder="Suche CSS file..." type="text" value="<%- collection.data.cssfile %>" readonly><span></span>
+                        <input type="file" class="search-button collectionbutton editable" id="searchbuttoncssfile" disabled>
+                    </div>
+                </div>
+                <div class="gri_slug">
+                    <label for="slug">Slug: </label>
+                    <input name="slug" id="slug" type="text" value="<%- collection.data.slug %>" class="editable" readonly>
+                </div>
+            </div> 
+        </form>       
+        <!-- ab hier Titel-->
+       <%- include('../partials/collectiontitles', {titles: titles,collid: collid}); %>
+    </article>
+</main>
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+<script>
+    setDataCnttitle(<%- cnttitle %>);
+    setButtonAddTitle();
+</script>
+<script>
+    let sel = document.getElementById('collid');
+    sel.addEventListener ("change", function () {
+       let show = document.getElementById('colltitle');
+       let nummer = this.selectedIndex;
+       let colltitle = this.options[nummer].dataset.colltitle;
+       show.value = colltitle;
+    });
+</script>
+<script>document.addEventListener('DOMContentLoaded', addEventsAfterDocumentLoad() )</script>
+</body>
+</html>

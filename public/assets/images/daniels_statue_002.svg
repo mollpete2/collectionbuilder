@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="932"
+   height="1277.3333"
+   viewBox="0 0 932 1277.3333"
+   sodipodi:docname="daniels_statue_002.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <rect
+       x="75.342431"
+       y="64.878205"
+       width="647.38682"
+       height="118.59457"
+       id="rect6" />
+    <rect
+       x="75.342431"
+       y="60.692514"
+       width="636.22498"
+       height="119.29218"
+       id="rect4" />
+    <rect
+       x="59.994899"
+       y="52.321133"
+       width="673.89619"
+       height="129.05879"
+       id="rect1" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.4334552"
+     inkscape:cx="466.00689"
+     inkscape:cy="638.66663"
+     inkscape:window-width="3840"
+     inkscape:window-height="2066"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1"
+     showgrid="false" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1"
+     style="display:inline">
+    <image
+       width="932"
+       height="1277.3333"
+       preserveAspectRatio="none"
+       xlink:href="daniels_statue_002.png"
+       id="image1" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer1"
+     inkscape:label="Beschriftung englisch"
+     style="display:inline">
+    <text
+       xml:space="preserve"
+       id="text1"
+       style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;white-space:pre;shape-inside:url(#rect1);display:inline;fill:#000000;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189" />
+    <text
+       xml:space="preserve"
+       style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;fill:#000000;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189"
+       x="69.761513"
+       y="72.551971"
+       id="text2"><tspan
+         sodipodi:role="line"
+         x="69.761513"
+         y="72.551971"
+         id="tspan3" /></text>
+    <text
+       xml:space="preserve"
+       id="text4"
+       style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#000000;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189" />
+    <text
+       xml:space="preserve"
+       id="text5"
+       style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;white-space:pre;shape-inside:url(#rect6);display:inline;fill:#020202;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189;stroke-opacity:1" />
+    <g
+       id="g9">
+      <rect
+         style="fill:#fdfdfd;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189;stroke-opacity:1"
+         id="rect5"
+         width="660.64148"
+         height="138.82541"
+         x="68.36628"
+         y="52.321133" />
+      <text
+         xml:space="preserve"
+         style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;white-space:pre;inline-size:541.688;display:inline;fill:#020202;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189;stroke-opacity:1"
+         x="119.29218"
+         y="89.992348"
+         id="text7"
+         transform="translate(0,22)"><tspan
+           x="119.29218"
+           y="89.992348"
+           id="tspan4">Statue of Daniel</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:64px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:1.5px;white-space:pre;inline-size:541.688;display:inline;fill:#020202;fill-opacity:0.99582;stroke:#000000;stroke-width:2.189;stroke-opacity:1"
+         x="119.29218"
+         y="89.992348"
+         id="text7-5"
+         transform="translate(0.3055627,87.621805)"><tspan
+           x="119.29218"
+           y="89.992348"
+           id="tspan5">Daniel 2:31-32</tspan></text>
+    </g>
+  </g>
+</svg>

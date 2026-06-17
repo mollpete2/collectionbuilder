@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg width="420mm" height="297mm" viewBox="0 0 420 297" version="1.1" id="svg5" inkscape:version="1.2.2 (b0a8486541, 2022-12-01)" sodipodi:docname="Pyramide 3D 02.svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview id="namedview7" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:document-units="mm" showgrid="false" showguides="true" inkscape:zoom="0.65200893" inkscape:cx="793.70079" inkscape:cy="561.34201" inkscape:window-width="1920" inkscape:window-height="1128" inkscape:window-x="0" inkscape:window-y="0" inkscape:window-maximized="1" inkscape:current-layer="g2400" />
+  <defs id="defs2">
+    <linearGradient inkscape:collect="always" id="linearGradient27167">
+      <stop style="stop-color:#ff00ff;stop-opacity:0" offset="0" id="stop27165" />
+      <stop style="stop-color:#ff00ff" offset="1" id="stop27163" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient27154">
+      <stop style="stop-color:#ff00ff;stop-opacity:0" offset="0" id="stop27152" />
+      <stop style="stop-color:#ff00ff" offset="1" id="stop27150" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26975">
+      <stop style="stop-color:#8000ff;stop-opacity:0" offset="0" id="stop26973" />
+      <stop style="stop-color:#8000ff" offset="1" id="stop26971" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26958">
+      <stop style="stop-color:#8000ff;stop-opacity:0" offset="0" id="stop26956" />
+      <stop style="stop-color:#8000ff" offset="0.78910261" id="stop26954" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26740">
+      <stop style="stop-color:#0000ff;stop-opacity:0" offset="0" id="stop26738" />
+      <stop style="stop-color:#0000ff" offset="0.79473031" id="stop26736" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26722">
+      <stop style="stop-color:#0000ff;stop-opacity:0" offset="0" id="stop26720" />
+      <stop style="stop-color:#0000ff" offset="0.77783525" id="stop26718" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26564">
+      <stop style="stop-color:#00ff00;stop-opacity:0" offset="0" id="stop26562" />
+      <stop style="stop-color:#00ff00" offset="1" id="stop26560" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26551">
+      <stop style="stop-color:#00ff00;stop-opacity:0" offset="0" id="stop26549" />
+      <stop style="stop-color:#00ff00" offset="1" id="stop26547" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient26412">
+      <stop style="stop-color:#ffff00;stop-opacity:0" offset="0" id="stop26410" />
+      <stop style="stop-color:#ffff00" offset="1" id="stop26408" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient24943">
+      <stop style="stop-color:#ffff00;stop-opacity:0" offset="0" id="stop24941" />
+      <stop style="stop-color:#ffff00" offset="1" id="stop24939" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient20928">
+      <stop style="stop-color:#ff8000;stop-opacity:0" offset="0" id="stop20926" />
+      <stop style="stop-color:#ff8000" offset="1" id="stop20924" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient20918">
+      <stop style="stop-color:#ff8000;stop-opacity:0" offset="0" id="stop20916" />
+      <stop style="stop-color:#ff8000" offset="1" id="stop20914" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient20908">
+      <stop style="stop-color:#fe0000;stop-opacity:0" offset="0" id="stop20906" />
+      <stop style="stop-color:#ff0000" offset="1" id="stop20904" />
+    </linearGradient>
+    <linearGradient inkscape:collect="always" id="linearGradient20898">
+      <stop style="stop-color:#fe0000;stop-opacity:0" offset="0" id="stop20896" />
+      <stop style="stop-color:#ff0000" offset="1" id="stop20894" />
+    </linearGradient>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient20898" id="radialGradient20900" cx="209.70459" cy="254.18745" fx="209.70459" fy="254.18745" r="154.58008" gradientTransform="matrix(1,0,0,0.09789287,0,229.30432)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient20908" id="radialGradient20910" cx="41.510778" cy="226.22408" fx="41.510778" fy="226.22408" r="32.291307" gradientTransform="matrix(1,0,0,1.3380002,0,-76.46379)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient20928" id="radialGradient20922" cx="61.257893" cy="200.22295" fx="61.257893" fy="200.22295" r="30.826646" gradientTransform="matrix(1,0,0,1.2715621,0,-54.37296)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient20918" id="radialGradient20934" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,0.11102337,0,199.29741)" cx="209.7046" cy="224.18746" fx="209.7046" fy="224.18746" r="136.29826" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter24695" x="-0.016625581" y="-0.16762968" width="1.0332512" height="1.3352594">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="2.0402489" id="feGaussianBlur24697" />
+    </filter>
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter24699" x="-0.034364011" y="-0.025934152" width="1.0685126" height="1.0524097">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="0.84741034" id="feGaussianBlur24701" />
+    </filter>
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter24813" x="-0.016894354" y="-0.14980458" width="1.0337887" height="1.2996092">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="1.8174357" id="feGaussianBlur24815" />
+    </filter>
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter24817" x="-0.033576552" y="-0.026622853" width="1.0668728" height="1.0537392">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="0.78362709" id="feGaussianBlur24819" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient24943" id="radialGradient24945" cx="209.7046" cy="194.18746" fx="209.7046" fy="194.18746" r="118.01643" gradientTransform="matrix(1,0,0,0.1282219,0,169.28837)" gradientUnits="userSpaceOnUse" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter24949" x="-0.017246566" y="-0.13197952" width="1.0344931" height="1.263959">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="1.5946225" id="feGaussianBlur24951" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26412" id="radialGradient26414" cx="82.287572" cy="174.50325" fx="82.287572" fy="174.50325" r="28.080477" gradientTransform="matrix(1,0,0,1.2434502,0,-42.482846)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26551" id="radialGradient26553" cx="209.70461" cy="164.18746" fx="209.70461" fy="164.18746" r="99.734613" gradientTransform="matrix(1,0,0,0.15172558,0,139.27602)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26564" id="radialGradient26566" cx="102.72476" cy="148.53681" fx="102.72476" fy="148.53681" r="25.926584" gradientTransform="matrix(1,0,0,1.1909182,0,-28.358377)" gradientUnits="userSpaceOnUse" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter26706" x="-0.032998019" y="-0.027816545" width="1.0656402" height="1.0562343">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="0.63221031" id="feGaussianBlur26708" />
+    </filter>
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter26710" x="-0.017728205" y="-0.11415446" width="1.0354564" height="1.2283089">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="1.3718093" id="feGaussianBlur26712" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26722" id="radialGradient26724" cx="209.7046" cy="134.18746" fx="209.7046" fy="134.18746" r="81.452783" gradientTransform="matrix(1,0,0,0.18577992,0,109.25812)" gradientUnits="userSpaceOnUse" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter26728" x="-0.018426679" y="-0.096329396" width="1.0368534" height="1.1926588">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="1.148996" id="feGaussianBlur26730" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26740" id="radialGradient26742" cx="123.64127" cy="122.35112" fx="123.64127" fy="122.35112" r="23.291884" gradientTransform="matrix(1,0,0,1.1616751,0,-19.781132)" gradientUnits="userSpaceOnUse" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter26793" x="-0.03307399" y="-0.028470156" width="1.0656536" height="1.0575826">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="0.5592843" id="feGaussianBlur26795" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26958" id="radialGradient26960" cx="209.70109" cy="104.18746" fx="209.70109" fy="104.18746" r="63.16745" gradientTransform="matrix(1,0,0,0.23955836,0,79.228483)" gradientUnits="userSpaceOnUse" />
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter26964" x="-0.019540769" y="-0.078545547" width="1.039026" height="1.1570911">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="0.92669783" id="feGaussianBlur26966" />
+    </filter>
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient26975" id="radialGradient26977" cx="145.33944" cy="96.488416" fx="145.33944" fy="96.488416" r="19.881875" gradientTransform="matrix(1,0,0,1.1528273,0,-14.746065)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient27154" id="radialGradient27156" cx="210.23355" cy="74.212614" fx="210.23355" fy="74.212614" r="45.417878" gradientTransform="matrix(1,0,0,0.33262544,0,49.527611)" gradientUnits="userSpaceOnUse" />
+    <radialGradient inkscape:collect="always" xlink:href="#linearGradient27167" id="radialGradient27169" cx="165.49389" cy="69.930754" fx="165.49389" fy="69.930754" r="17.925488" gradientTransform="matrix(1,0,0,1.0856743,0,-5.9912685)" gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g inkscape:label="Ebene 1" inkscape:groupmode="layer" id="layer1" transform="rotate(-5,209.7046,135.6706)">
+    <g id="g2061" inkscape:label="Ebene_Faith">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 9.3935177,202.95479 30.60927,183.21416 73.641882,239.18746 55.360055,269.18745 Z" id="path23860" />
+      <path style="fill:url(#radialGradient20910);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter24699)" d="M 9.3935177,202.95479 30.60927,183.21416 73.641882,239.18746 55.360055,269.18745 Z" id="path2048" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 55.360055,269.18745 H 364.04913 L 345.76732,239.18746 H 73.641882 Z" id="path2054" />
+      <path style="fill:url(#radialGradient20900);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter24695)" d="M 55.360055,269.18745 H 364.04913 L 345.76732,239.18746 H 73.641882 Z" id="path23857" />
+      <path style="fill:#fe0000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 73.641882,239.18746 -43.032615,-55.9733 235.451333,2.01373 79.7067,53.95957 z" id="path2056" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="196.00906" y="258.90823" id="text1314"><tspan sodipodi:role="line" id="tspan1312" x="196.00906" y="258.90823">FAITH</tspan></text>
+      <text xml:space="preserve" style="font-size:4.78976px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.128297" x="196.45865" y="92.004456" id="text2596" transform="rotate(56.668765)"><tspan sodipodi:role="line" id="tspan2598" x="196.45865" y="92.004456">EPHESUS</tspan></text>
+    </g>
+    <g id="g2231" inkscape:label="Ebene_Virtue">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 73.641882,239.18746 H 345.76732 l -18.28183,-30 H 91.923704 Z" id="path22398" />
+      <path style="fill:url(#radialGradient20934);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter24813)" d="M 73.641882,239.18746 H 345.76732 l -18.28183,-30 H 91.923704 Z" id="path2222" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 73.641877,239.18746 18.281827,-30 -37.834809,-47.96749 -23.479625,21.99419 z" id="path22401" />
+      <path style="fill:url(#radialGradient20922);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter24817)" d="m 73.641877,239.18746 18.281827,-30 -37.834809,-47.96749 -23.479625,21.99419 z" id="path2224" />
+      <path style="fill:#ff8000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 91.923699,209.18746 -37.241335,-48.52165 204.855806,4.96608 67.94732,43.55557 z" id="path2226" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="193.18895" y="228.9774" id="text1320"><tspan sodipodi:role="line" id="tspan1322" x="193.18895" y="228.9774">VIRTUE</tspan></text>
+      <text xml:space="preserve" style="font-size:4.78976px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.128297" x="188.09604" y="59.057571" id="text2687" transform="rotate(56.668765)"><tspan sodipodi:role="line" id="tspan2691">SMYRNA</tspan></text>
+    </g>
+    <g id="g2248" inkscape:label="Ebene_Knowledge">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 91.923704,209.18746 18.281826,-30 -33.225035,-39.40904 -22.594864,21.16447 z" id="path24953" />
+      <path style="fill:url(#radialGradient26414);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 91.923704,209.18746 18.281826,-30 -33.225035,-39.40904 -22.594864,21.16447 z" id="path2241" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 91.923704,209.18746 H 327.48549 l -18.28181,-30 H 110.20553 Z" id="path24935" />
+      <path style="fill:url(#radialGradient24945);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter24949)" d="M 91.923704,209.18746 H 327.48549 l -18.28181,-30 H 110.20553 Z" id="path2239" />
+      <path style="fill:#ffff00;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 110.20553,179.18746 -33.225035,-39.40904 175.864945,2.91253 56.35824,36.49651 z" id="path2243" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="179.02916" y="199.07619" id="text1326"><tspan sodipodi:role="line" id="tspan1328" x="179.02916" y="199.07619">KNOWLEDGE</tspan></text>
+      <text xml:space="preserve" style="font-size:4.78976px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.128297" x="171.29102" y="43.0807" id="text2695" transform="rotate(50.418047)" inkscape:transform-center-x="-1.3802829" inkscape:transform-center-y="0.041340039"><tspan sodipodi:role="line" id="tspan2699" x="171.29102" y="43.0807">PERGAMOS</tspan></text>
+    </g>
+    <g id="g2265" inkscape:label="Ebene_Temperance">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 110.20553,179.18746 h 198.99815 l -18.28184,-30 H 128.48735 Z" id="path26544" />
+      <path style="fill:url(#radialGradient26553);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter26710)" d="m 110.20553,179.18746 h 198.99815 l -18.28184,-30 H 128.48735 Z" id="path2256" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 110.20553,179.18746 18.28182,-30 -27.95114,-31.33818 -23.555718,21.92914 z" id="path26557" />
+      <path style="fill:url(#radialGradient26566);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter26706)" d="m 110.20553,179.18746 18.28182,-30 -27.95114,-31.33818 -23.555718,21.92914 z" id="path2258" />
+      <path style="fill:#00ff00;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 128.48735,149.18746 -27.95114,-31.33818 145.62703,1.33818 44.7586,30 z" id="path2260" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="178.39699" y="169.06631" id="text1332"><tspan sodipodi:role="line" id="tspan1334" x="178.39699" y="169.06631">TEMPERANCE</tspan></text>
+      <text xml:space="preserve" style="font-size:4.78976px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.128297" x="165.41365" y="13.320828" id="text2703" transform="rotate(50.208965)"><tspan sodipodi:role="line" id="tspan2707" x="165.41365" y="13.320828">THYATIRA</tspan></text>
+    </g>
+    <g id="g2366" inkscape:label="Ebene_Patience">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 128.48735,149.18746 h 162.43449 l -18.28184,-30 H 146.76918 Z" id="path2357" />
+      <path style="fill:url(#radialGradient26724);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter26728)" d="m 128.48735,149.18746 h 162.43449 l -18.28184,-30 H 146.76918 Z" id="path26714" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 128.48735,149.18746 18.28183,-30 -21.129,-23.70717 -25.10397,22.36899 z" id="path2359" />
+      <path style="fill:url(#radialGradient26742);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter26793)" d="m 128.48735,149.18746 18.28183,-30 -21.129,-23.70717 -25.10397,22.36899 z" id="path26732" />
+      <path style="fill:#0000ff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 146.76918,119.18746 125.64018,95.48029 237.21961,97.253229 272.64,119.18746 Z" id="path2361" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="187.18326" y="137.03008" id="text1338"><tspan sodipodi:role="line" id="tspan1398" x="187.18326" y="137.03008">PATIENCE</tspan></text>
+      <text xml:space="preserve" style="font-size:4.78976px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.128297" x="162.03415" y="-18.254089" id="text2711" transform="rotate(50.208964)"><tspan sodipodi:role="line" id="tspan2715">SARDIS</tspan></text>
+    </g>
+    <g id="g2383" inkscape:label="Ebene_Godliness">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 146.76918,119.18746 H 272.64 l -17.23084,-29.999998 -90.35816,-10e-7 z" id="path26951" />
+      <path style="fill:url(#radialGradient26960);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583;filter:url(#filter26964)" d="M 146.76918,119.18746 H 272.64 l -17.23084,-29.999998 -90.35816,-10e-7 z" id="path2374" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 146.76918,119.18746 165.051,89.187461 147.76457,73.749257 125.64018,95.48029 Z" id="path26968" />
+      <path style="fill:url(#radialGradient26977);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 146.76918,119.18746 165.051,89.187461 147.76457,73.749257 125.64018,95.48029 Z" id="path2376" />
+      <path style="fill:#8000ff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 165.051,89.187461 -17.28643,-15.438204 82.65719,0.829141 24.9874,14.609064 z" id="path2378" />
+      <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="182.39253" y="106.36134" id="text1402"><tspan sodipodi:role="line" id="tspan1404" x="182.39253" y="106.36134">GODLINESS</tspan></text>
+      <text xml:space="preserve" style="font-size:3.11006px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.083305" x="159.22551" y="-29.599249" id="text2602" transform="rotate(43.601193)" inkscape:transform-center-x="3.9260426" inkscape:transform-center-y="-2.3767876"><tspan sodipodi:role="line" id="tspan2606" x="159.22551" y="-29.599249">PHILADELPHIA</tspan></text>
+    </g>
+    <g id="g2400" inkscape:label="Ebene_BrotherlyKindness">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 165.051,89.187461 90.35816,3e-6 -19.24601,-29.949643 -52.9171,0.04168 z" id="path27147" />
+      <path style="fill:url(#radialGradient27156);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 165.051,89.187461 90.35816,3e-6 -19.24601,-29.949643 -52.9171,0.04168 z" id="path2391" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 165.051,89.187461 183.24605,59.2795 172.50835,50.644473 147.76457,73.749257 Z" id="path27160" />
+      <path style="fill:url(#radialGradient27169);fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 165.051,89.187461 183.24605,59.2795 172.50835,50.644473 147.76457,73.749257 Z" id="path2393" />
+      <path style="fill:#ff00ff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="m 183.24605,59.279502 -10.7377,-8.635029 49.45891,0.348906 14.19589,8.244439 z" id="path2395" />
+      <g id="g1310" style="fill:#000000;stroke:#000000;stroke-width:0.264583">
+        <g id="g1289">
+          <path d="m 185.27389,64.5176 q 1.32362,0 1.99531,0.395112 0.68156,0.385233 0.68156,1.353256 0,0.6223 -0.34572,1.037166 -0.34572,0.404989 -0.99765,0.523523 v 0.04939 q 0.4445,0.06914 0.8001,0.256822 0.36547,0.187678 0.57291,0.5334 0.20743,0.345722 0.20743,0.898878 0,0.958145 -0.66181,1.481667 -0.65193,0.523522 -1.78788,0.523522 h -2.47932 V 64.5176 Z m 0.1778,3.002846 q 0.90875,0 1.2446,-0.286456 0.33584,-0.296333 0.33584,-0.869245 0,-0.582789 -0.41487,-0.829733 -0.40498,-0.256822 -1.30386,-0.256822 h -1.16558 v 2.242256 z m -1.30387,0.740833 v 2.558345 h 1.4224 q 0.93839,0 1.30387,-0.365478 0.36547,-0.365478 0.36547,-0.958144 0,-0.553156 -0.38523,-0.889001 -0.37535,-0.345722 -1.35325,-0.345722 z" id="path1218" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 191.62529,64.5176 q 1.31375,0 1.93605,0.503767 0.63218,0.493889 0.63218,1.501423 0,0.563033 -0.20744,0.938389 -0.20743,0.375356 -0.5334,0.602545 -0.31608,0.217311 -0.67168,0.345722 l 1.93604,3.160889 h -1.03717 l -1.70885,-2.913945 h -1.40265 v 2.913945 h -0.889 V 64.5176 Z m -0.0494,0.770467 h -1.00754 v 2.617612 h 1.05692 q 0.85937,0 1.25448,-0.335844 0.39511,-0.345723 0.39511,-1.007534 0,-0.691445 -0.41486,-0.9779 -0.41487,-0.296334 -1.28411,-0.296334 z" id="path1220" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 201.97721,68.03409 q 0,1.096434 -0.37536,1.916289 -0.36548,0.809978 -1.08656,1.264356 -0.72107,0.454378 -1.78787,0.454378 -1.09644,0 -1.82739,-0.454378 -0.72108,-0.454378 -1.07668,-1.274233 -0.3556,-0.819856 -0.3556,-1.91629 0,-1.086555 0.3556,-1.896533 0.3556,-0.809978 1.07668,-1.264356 0.73095,-0.454378 1.83726,-0.454378 1.05693,0 1.778,0.454378 0.72108,0.4445 1.08656,1.264356 0.37536,0.809978 0.37536,1.906411 z m -5.57107,0 q 0,1.3335 0.56303,2.103967 0.56303,0.760589 1.75825,0.760589 1.20508,0 1.75824,-0.760589 0.55316,-0.770467 0.55316,-2.103967 0,-1.3335 -0.55316,-2.084211 -0.55316,-0.760589 -1.74837,-0.760589 -1.19521,0 -1.76812,0.760589 -0.56303,0.750711 -0.56303,2.084211 z" id="path1222" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 205.47393,71.570335 h -0.889 v -6.27239 h -2.20274 V 64.5176 h 5.28461 v 0.780345 h -2.19287 z" id="path1224" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 214.12687,71.570335 h -0.889 v -3.2893 h -3.61527 v 3.2893 h -0.889 V 64.5176 h 0.889 v 2.98309 h 3.61527 V 64.5176 h 0.889 z" id="path1226" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 219.99426,71.570335 h -3.94123 V 64.5176 h 3.94123 v 0.780345 h -3.05223 v 2.202745 h 2.87443 v 0.770467 h -2.87443 v 2.518834 h 3.05223 z" id="path1228" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 223.49099,64.5176 q 1.31375,0 1.93605,0.503767 0.63218,0.493889 0.63218,1.501423 0,0.563033 -0.20744,0.938389 -0.20743,0.375356 -0.5334,0.602545 -0.31609,0.217311 -0.67169,0.345722 l 1.93605,3.160889 h -1.03717 l -1.70885,-2.913945 h -1.40265 v 2.913945 h -0.889 V 64.5176 Z m -0.0494,0.770467 h -1.00753 v 2.617612 h 1.05692 q 0.85937,0 1.25448,-0.335844 0.39511,-0.345723 0.39511,-1.007534 0,-0.691445 -0.41486,-0.9779 -0.41487,-0.296334 -1.28412,-0.296334 z" id="path1230" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="M 227.68905,71.570335 V 64.5176 h 0.889 v 6.262513 h 3.08187 v 0.790222 z" id="path1232" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="M 234.40593,67.984701 236.2432,64.5176 h 0.95814 l -2.35091,4.31659 v 2.736145 h -0.889 V 68.873701 L 231.61052,64.5176 h 0.96802 z" id="path1234" style="-inkscape-font-specification:'sans-serif, Normal'" />
+        </g>
+        <g id="g1278" transform="translate(3.8488848,-2.4049612)">
+          <path d="m 188.41502,83.91756 h -1.04704 l -2.49908,-3.368323 -0.72108,0.632178 v 2.736145 h -0.889 v -7.052735 h 0.889 v 3.476979 q 0.29633,-0.335845 0.60254,-0.671689 0.30622,-0.335845 0.61243,-0.671689 l 1.90641,-2.133601 h 1.03716 l -2.79541,3.07199 z" id="path1236" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 191.35859,83.91756 h -2.54846 v -0.513644 l 0.82973,-0.187678 v -5.640212 l -0.82973,-0.197556 v -0.513645 h 2.54846 v 0.513645 l -0.82973,0.197556 v 5.640212 l 0.82973,0.187678 z" id="path1238" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 198.31256,83.91756 h -1.03717 l -3.77331,-5.857523 h -0.0395 q 0.0197,0.345722 0.0494,0.859367 0.0296,0.513644 0.0296,1.056922 v 3.941234 h -0.81986 v -7.052735 h 1.02729 l 3.76344,5.837768 h 0.0395 q -0.01,-0.158044 -0.0296,-0.474133 -0.01,-0.316089 -0.0296,-0.691445 -0.01,-0.375355 -0.01,-0.691444 v -3.980746 h 0.82974 z" id="path1240" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 205.87894,80.322048 q 0,1.787879 -0.9779,2.696634 -0.96802,0.898878 -2.70651,0.898878 h -1.96568 v -7.052735 h 2.17311 q 1.0668,0 1.84715,0.395112 0.78034,0.395111 1.20508,1.165578 0.42475,0.760589 0.42475,1.896533 z m -0.93839,0.02963 q 0,-1.412523 -0.70132,-2.064456 -0.69145,-0.661811 -1.96568,-0.661811 h -1.1557 v 5.531556 h 0.95814 q 2.86456,0 2.86456,-2.805289 z" id="path1242" style="-inkscape-font-specification:'sans-serif, Normal'" sodipodi:insensitive="true" />
+          <path d="m 213.03045,83.91756 h -1.03717 l -3.77331,-5.857523 h -0.0395 q 0.0197,0.345722 0.0494,0.859367 0.0296,0.513644 0.0296,1.056922 v 3.941234 h -0.81986 v -7.052735 h 1.02729 l 3.76344,5.837768 h 0.0395 q -0.01,-0.158044 -0.0296,-0.474133 -0.01,-0.316089 -0.0296,-0.691445 -0.01,-0.375355 -0.01,-0.691444 v -3.980746 h 0.82974 z" id="path1244" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 218.88797,83.91756 h -3.94123 v -7.052735 h 3.94123 v 0.780345 h -3.05223 v 2.202745 h 2.87443 v 0.770467 h -2.87443 v 2.518834 h 3.05223 z" id="path1246" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 224.43928,82.030904 q 0,0.938389 -0.68156,1.461912 -0.68157,0.523522 -1.83727,0.523522 -0.59267,0 -1.09644,-0.0889 -0.50376,-0.0889 -0.83961,-0.246944 v -0.849489 q 0.3556,0.158044 0.87913,0.286455 0.5334,0.128411 1.09643,0.128411 0.79022,0 1.18533,-0.306211 0.40499,-0.306211 0.40499,-0.829733 0,-0.345723 -0.14816,-0.582789 -0.14817,-0.237067 -0.51365,-0.434623 -0.3556,-0.207433 -0.99766,-0.434622 -0.89887,-0.325967 -1.36313,-0.8001 -0.45438,-0.474134 -0.45438,-1.293989 0,-0.563034 0.28646,-0.958145 0.28645,-0.404989 0.79022,-0.6223 0.51365,-0.217311 1.17546,-0.217311 0.58279,0 1.0668,0.108655 0.48401,0.108656 0.87912,0.286456 l -0.27658,0.760589 q -0.36548,-0.158045 -0.8001,-0.2667 -0.42474,-0.108656 -0.889,-0.108656 -0.66181,0 -0.99765,0.286456 -0.33585,0.276578 -0.33585,0.740833 0,0.3556 0.14817,0.592667 0.14816,0.237067 0.48401,0.424745 0.33584,0.187678 0.90876,0.404989 0.6223,0.227189 1.04704,0.493889 0.43462,0.256822 0.65193,0.6223 0.22719,0.365478 0.22719,0.918633 z" id="path1248" style="-inkscape-font-specification:'sans-serif, Normal'" />
+          <path d="m 229.86218,82.030904 q 0,0.938389 -0.68156,1.461912 -0.68157,0.523522 -1.83727,0.523522 -0.59267,0 -1.09643,-0.0889 -0.50377,-0.0889 -0.83962,-0.246944 v -0.849489 q 0.3556,0.158044 0.87913,0.286455 0.5334,0.128411 1.09643,0.128411 0.79022,0 1.18533,-0.306211 0.40499,-0.306211 0.40499,-0.829733 0,-0.345723 -0.14816,-0.582789 -0.14817,-0.237067 -0.51365,-0.434623 -0.3556,-0.207433 -0.99765,-0.434622 -0.89888,-0.325967 -1.36314,-0.8001 -0.45438,-0.474134 -0.45438,-1.293989 0,-0.563034 0.28646,-0.958145 0.28646,-0.404989 0.79022,-0.6223 0.51365,-0.217311 1.17546,-0.217311 0.58279,0 1.0668,0.108655 0.48401,0.108656 0.87912,0.286456 l -0.27658,0.760589 q -0.36547,-0.158045 -0.8001,-0.2667 -0.42474,-0.108656 -0.889,-0.108656 -0.66181,0 -0.99765,0.286456 -0.33585,0.276578 -0.33585,0.740833 0,0.3556 0.14817,0.592667 0.14817,0.237067 0.48401,0.424745 0.33584,0.187678 0.90876,0.404989 0.6223,0.227189 1.04704,0.493889 0.43462,0.256822 0.65193,0.6223 0.22719,0.365478 0.22719,0.918633 z" id="path1250" style="-inkscape-font-specification:'sans-serif, Normal'" />
+        </g>
+      </g>
+      <text xml:space="preserve" style="font-size:3.11006px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.083305" x="160.60237" y="-66.788589" id="text2719" transform="rotate(43.601192)" inkscape:transform-center-x="3.9260426" inkscape:transform-center-y="-2.3767876"><tspan sodipodi:role="line" id="tspan2723" x="160.60237" y="-66.788589">LAODICEA</tspan></text>
+    </g>
+    <g id="g2432" inkscape:label="Ebene_LoveGrace" transform="translate(0.5419861,-6.194929)">
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 183.24605,59.279502 209.7046,15.912061 172.50835,50.644473 Z" id="path2426" />
+      <path style="fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" d="M 183.24605,59.279502 209.7046,15.912063 236.16315,59.237818 Z" id="path2428" />
+      <g id="g2441">
+        <text xml:space="preserve" style="font-size:9.87778px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.264583" x="198.58313" y="50.580986" id="text1416"><tspan sodipodi:role="line" id="tspan1418" x="198.58313" y="50.580986">LOVE</tspan></text>
+        <text xml:space="preserve" style="font-size:5.54774px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.1486" x="199.88461" y="39.462261" id="text883"><tspan sodipodi:role="line" id="tspan885" x="199.88461" y="39.462261">GRACE</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

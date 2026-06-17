@@ -1,0 +1,107 @@
+<!-- <div id="such-container">
+    <div id="suchfenster">
+        <h5>Re-assign to:</h5>
+        <form>
+
+        </form>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-block">Submit</button>
+          <p><a href="javascript:void(0)" onclick="toggle_visibility('such-container');">Close Popup</a></p>
+        </div>
+    </div>
+</div> -->
+<dialog id="sequence">
+  <form onSubmit="return false;" id="assignvalues" autocomplete="off">
+    <h3 id="confirm-dialog-heading">Section wählen und gewünschten Counter eingeben</h3>
+    <div class="hidden">
+      <input type="hidden" id="oldcollsectionid" name="oldcollsectionid" value="">
+      <input type="hidden" id="oldcounter" name="oldcounter" value="">
+      <input type="hidden" id="spras" name="spras" value="">
+    </div>
+    <div class="input">
+      <div class="input" id="fieldsectionid">
+        <label for="sectionid">Choose a Section</label>
+        <select name='sectionid' id="sectionid" list="SelSections" placeholder="Select a Section" value=""> 
+          <option value="0">Choose a Section:</option>
+          <% selcoll.forEach(function(sec) { %>
+              <option data-id="<%- sec.id %>" value="<%- sec.id %>" data-sectitle="<%= sec.slug %>" name="<%- sec.id %>"><%- sec.id %> | <%- sec.type %> | <%- sec.gruppe %> | <%= sec.slug %> | <%- sec.authorid %> </option>
+          <% }); %>
+        
+      </div>
+      <div class="blendout" id="fieldcounter">
+        <label for="counter">Counter</label>
+        <input id="counter" name="counter" type='search' list="SelSectionsTexts" placeholder="Show Sections Texts" value=""> 
+        <datalist id="SelSectionsTexts">
+        </datalist>
+      </div>
+    </div>
+    <div class="button-row">
+      <button name="ok" onclick="verbuchenTextAssignPopupFormDaten()">OK</button>
+      <button autofocus name="cancel">Abbrechen</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="quote">
+  <form onSubmit="return false;" id="assignvalues" autocomplete="off">
+    <h3 id="confirm-dialog-heading">Section wählen und gewünschten Counter eingeben</h3>
+    <div class="hidden">
+      <input type="hidden" id="oldcollsectionid" name="oldcollsectionid" value="">
+      <input type="hidden" id="oldcounter" name="oldcounter" value="">
+      <input type="hidden" id="spras" name="spras" value="">
+    </div>
+    <div class="input">
+      <div class="input" id="fieldsectionid">
+        <label for="sectionid">Choose a Section</label>
+        <select name='sectionid' id="sectionid" list="SelSections" placeholder="Select a Section" value=""> 
+          <option value="0">Choose a Section:</option>
+          <% selcoll.forEach(function(sec) { %>
+              <option data-id="<%- sec.id %>" value="<%- sec.id %>" data-sectitle="<%= sec.slug %>" name="<%- sec.id %>"><%- sec.id %> | <%- sec.type %> | <%- sec.gruppe %> | <%= sec.slug %> | <%- sec.authorid %> </option>
+          <% }); %>
+        
+      </div>
+      <div class="blendout" id="fieldcounter">
+        <label for="counter">Counter</label>
+        <input id="counter" name="counter" type='search' list="SelSectionsTexts" placeholder="Show Sections Texts" value=""> 
+        <datalist id="SelSectionsTexts">
+        </datalist>
+      </div>
+    </div>
+    <div class="button-row">
+      <button name="ok" onclick="verbuchenTextAssignPopupFormDaten()">OK</button>
+      <button autofocus name="cancel">Abbrechen</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="bibleverse">
+  <form onSubmit="return false;" id="assignvalues" autocomplete="off">
+    <h3 id="confirm-dialog-heading">Section wählen und gewünschten Counter eingeben</h3>
+    <div class="hidden">
+      <input type="hidden" id="oldcollsectionid" name="oldcollsectionid" value="">
+      <input type="hidden" id="oldcounter" name="oldcounter" value="">
+      <input type="hidden" id="spras" name="spras" value="">
+    </div>
+    <div class="input">
+      <div class="input" id="fieldsectionid">
+        <label for="sectionid">Choose a Section</label>
+        <select name='sectionid' id="sectionid" list="SelSections" placeholder="Select a Section" value=""> 
+          <option value="0">Choose a Section:</option>
+          <% selcoll.forEach(function(sec) { %>
+              <option data-id="<%- sec.id %>" value="<%- sec.id %>" data-sectitle="<%= sec.slug %>" name="<%- sec.id %>"><%- sec.id %> | <%- sec.type %> | <%- sec.gruppe %> | <%= sec.slug %> | <%- sec.authorid %> </option>
+          <% }); %>
+        
+      </div>
+      <div class="blendout" id="fieldcounter">
+        <label for="counter">Counter</label>
+        <input id="counter" name="counter" type='search' list="SelSectionsTexts" placeholder="Show Sections Texts" value=""> 
+        <datalist id="SelSectionsTexts">
+        </datalist>
+      </div>
+    </div>
+    <div class="button-row">
+      <button name="ok" onclick="verbuchenTextAssignPopupFormDaten()">OK</button>
+      <button autofocus name="cancel">Abbrechen</button>
+    </div>
+  </form>
+</dialog>
+
+

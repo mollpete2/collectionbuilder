@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<head>
+    <%- include('../partials/head'); %>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/liststyles.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getdata.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getdata_secure.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_popup_getdata_section.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_collectionsections.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_sectiontexts.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+</head>
+<body class="container">
+<header>
+    <%- include('../partials/header'); %>
+    <%- include('../partials/get_dialog_popup'); %>
+    <%- include('../partials/get_securedialog_popup'); %>
+    <%- include('../partials/get_sectioninsertdialog_popup'); %>
+
+    <div class="listtitle">
+        <div class="listtitle_item">
+            <span class="listtitle_id" id="collectionid"><%- title.collectionId %></span>
+            <span class="listtitle_author"><%- collection.authorslug %></span> 
+            <span class="listtitle_title"><%- title.title %></span>
+        </div> 
+    </div>
+
+</header>
+<main> 
+    <script>populateMultiMessages(<%- JSON.stringify(mess) %>)</script>   
+    <!--     Buttons above List   -->
+    <div class="buttons_sectionslist"> 
+        <div class="btn_insert_collsect listheaderbutton">
+            <button id="insertCollectionSectiononDB" 
+                    type="button" 
+                    data-route="insertCollectionSection" 
+                    data-collectionid="<%- title.collectionId %>">Section auf DB einbinden
+            </button> 
+        </div> 
+        <div class="btn_create_collsect listheaderbutton">
+            <button id="createCollectionSectiononDB" 
+                    type="button" 
+                    data-route="createCollectionSection" 
+                    data-collectionid="<%- title.collectionId %>">Section auf DB anlegen
+            </button> 
+        </div>
+        <div class="btn_create_header listheaderbutton">
+            <button id="createHeaderonDB" 
+                    type="button" 
+                    data-route="createCollectionSectionFromHeader" 
+                    data-collectionid="<%- title.collectionId %>">Überschrift auf DB anlegen
+            </button> 
+        </div>
+        <div class="btn_create_shoutlink listheaderbutton">
+            <button id="createQuoteonDB" 
+                    type="button" 
+                    data-route="createCollectionSectionFromShoutlink" 
+                    data-collectionid="<%- title.collectionId %>">Quote auf DB anlegen
+            </button>
+        </div>
+        <div class="btn_create_bibleverse listheaderbutton">
+            <button id="createBibleVerseonDB" 
+                    type="button" 
+                    data-route="createCollectionSectionFromBible" 
+                    data-collectionid="<%- title.collectionId %>">Bibelvers auf DB anlegen
+            </button> 
+        </div>
+        <div class="btn_create_comment listheaderbutton">
+            <button id="createCommentonDB" 
+                    type="button" 
+                    data-route="createCollectionSectionFromComment" 
+                    data-collectionid="<%- title.collectionId %>">Kommentar auf DB anlegen
+            </button> 
+        </div>
+    </div>
+    <!--     List Content   -->
+    <div class="list_content">
+        <% let cnt = 0 %>
+        <% collsects.forEach(function(item) { %>
+            <% cnt = cnt + 1 %>
+            <div class="row_list_item" id="listitem_<%- cnt %>">
+                <div class="list_item_fields">
+                    <a href='/displaycollectionsection/<%- item.sectid %>/<%- item.collid %>/<%- item.sectsequence %>' class="listfield_fields">  
+                        <span class="listfield_id"><%- item.sectid %></span>
+                        <span class="listfield_type"><%- item.secttype %></span>
+                        <span class="listfield_sequence"><%-item.sectsequence %></span>
+                        <span class="listfield_slug"><%- item.sectslug %></span>
+                    </a>
+                    <span class="listfield_buttons">
+                        <button type="button" class="deletebutton listbutton popupsecure" name="delete_collections_section" data-route="/deletecollsect/<%- title.collectionId %>/<%- item.sectid %>/<%- item.sectsequence %>" data-mainobject="collections_sections" data-subobject="sections" data-listitem="<%- cnt %>" >
+                            <img class="listbuttons" name="delete_collections_section" src="/assets/images/muelleimer.svg" width="30px" height="30px">
+                        </button>
+                    </span>
+                    <!-- <span class="listfield_text"><%- item.secttext %></span> -->
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</main>
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+</body>
+</html>

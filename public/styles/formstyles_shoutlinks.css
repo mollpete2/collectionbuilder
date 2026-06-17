@@ -1,0 +1,31 @@
+.contentholder {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.gri_collid {
+    grid-area: collid;
+}
+
+.gri_authorid {
+    grid-area: author;
+}
+
+.buttons {
+    margin-top: 1vw;
+}
+
+.buttons > .shoutlink {
+    border: none;
+    background: none;
+}
+
+
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}

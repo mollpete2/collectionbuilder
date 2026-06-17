@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="286.0657mm"
+   height="176.09285mm"
+   version="1.1"
+   viewBox="0 0 286.0657 176.09285"
+   id="svg145"
+   sodipodi:docname="pharaos_de.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title1">Pharaonen</title>
+  <style
+     id="style1">
+    .change { cursor: pointer; }
+    .hide { opacity: 1; transition: opacity 0.5s ease-in-out; }
+    .show { opacity: 1; transition: opacity 0.5s ease-in-out; }</style>
+  <defs
+     id="defs149" />
+  <sodipodi:namedview
+     id="namedview147"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.44098985"
+     inkscape:cx="201.81871"
+     inkscape:cy="26.077698"
+     inkscape:window-width="1920"
+     inkscape:window-height="1128"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg145" />
+  <g
+     transform="translate(-27.217348,-19.584382)"
+     fill="#ff0000"
+     fill-rule="evenodd"
+     font-family="sans-serif"
+     font-weight="bold"
+     id="g143"
+     style="fill:#ff5353;fill-opacity:1;stroke:#ff0000;stroke-width:0.1;stroke-dasharray:none;stroke-opacity:1">
+    <text
+       font-size="21.913px"
+       xml:space="preserve"
+       id="text103"
+       class="hide"
+       data-name="Stolz"
+       data-seq="1"
+       inkscape:transform-center-x="102.40636"
+       inkscape:transform-center-y="-80.912029"
+       x="34.528271"
+       y="54.578304"><tspan
+         id="tspan101"
+         style="fill:#ff5353;fill-opacity:1">Stolz</tspan></text>
+    <text
+       x="40.113033"
+       y="87.215202"
+       font-size="25.474px"
+       xml:space="preserve"
+       id="text107"
+       data-name="Furcht"
+       data-seq="2"
+       class="hide"><tspan
+         x="40.113033"
+         y="87.215202"
+         id="tspan105"
+         style="fill-opacity:1;fill:#ff5353">Furcht</tspan></text>
+    <text
+       x="144.04756"
+       y="135.63499"
+       font-size="21.913px"
+       xml:space="preserve"
+       id="text111"
+       data-name="Wut"
+       data-seq="3"
+       class="hide"><tspan
+         x="144.04756"
+         y="135.63499"
+         id="tspan109"
+         style="fill-opacity:1;fill:#ff5353">Wut</tspan></text>
+    <text
+       x="92.064857"
+       y="52.259117"
+       font-size="21.913px"
+       xml:space="preserve"
+       id="text115"
+       data-name="Konkurrenzdenken"
+       data-seq="4"
+       class="hide"><tspan
+         x="92.064857"
+         y="52.259117"
+         id="tspan113"
+         style="fill-opacity:1;fill:#ff5353">Konkurenzdenken</tspan></text>
+    <text
+       x="132.57957"
+       y="80.413353"
+       font-size="17.197px"
+       xml:space="preserve"
+       id="text119"
+       data-name="Unsicherheit"
+       data-seq="5"
+       class="hide"><tspan
+         x="132.57957"
+         y="80.413353"
+         id="tspan117"
+         style="fill-opacity:1;fill:#ff5353">Unsicherheit</tspan></text>
+    <text
+       x="34.109516"
+       y="159.37677"
+       font-size="16.248px"
+       xml:space="preserve"
+       id="text123"
+       data-name="geringes Selbstwertgefühl"
+       data-seq="6"
+       class="hide"><tspan
+         x="34.109516"
+         y="159.37677"
+         id="tspan121"
+         style="fill-opacity:1;fill:#ff5353">geringes Selbstwertgefühl</tspan></text>
+    <text
+       x="150.36821"
+       y="107.16962"
+       xml:space="preserve"
+       id="text127"
+       data-name="Egoismus"
+       data-seq="8"
+       class="hide"><tspan
+         x="150.36821"
+         y="107.16962"
+         id="tspan125"
+         style="fill-opacity:1;fill:#ff5353">Egoismus</tspan></text>
+    <text
+       x="42.391605"
+       y="189.52742"
+       xml:space="preserve"
+       id="text131"
+       data-name="Neid"
+       data-seq="9"
+       class="hide"><tspan
+         x="42.391605"
+         y="189.52742"
+         id="tspan129"
+         style="fill-opacity:1;fill:#ff5353">Neid</tspan></text>
+    <text
+       x="159.13995"
+       y="186.49879"
+       xml:space="preserve"
+       id="text135"
+       data-name="Angst"
+       data-seq="10"
+       class="hide"><tspan
+         x="159.13995"
+         y="186.49879"
+         id="tspan133"
+         style="fill-opacity:1;fill:#ff5353">Angst</tspan></text>
+    <text
+       x="28.00518"
+       y="115.37199"
+       xml:space="preserve"
+       id="text139"
+       data-name="Ungeduld"
+       data-seq="7"
+       class="hide"><tspan
+         x="28.00518"
+         y="115.37199"
+         id="tspan137"
+         style="fill-opacity:1;fill:#ff5353">Ungeduld</tspan></text>
+  </g>
+  <rect
+     style="display:inline;fill:#ffffff;fill-opacity:0.01;stroke:none;stroke-width:0.1;stroke-dasharray:none;stroke-opacity:1"
+     id="rect1"
+     class="change"
+     width="328.34747"
+     height="208.22034"
+     x="-23.603638"
+     y="-21.686365" />
+  <script
+     type="text/javascript"
+     id="script2"><![CDATA[     var counter = 0;
+     const animateElements = Array.from(document.querySelectorAll('text[data-seq]')).filter(item => isSelectable(item));
+     const area = document.getElementById('rect1');
+     if (area){
+        area.addEventListener("click", function (e) {
+           counter ++;
+           console.log(counter);
+           if (counter <= animateElements.length) {
+            nextObject(counter);
+           } else {
+            reverseElements();
+            counter = 0;
+           }
+           
+        });
+     }
+     console.log(animateElements);
+     const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+     
+     ////////////////////////////////////
+     function nextObject(number){
+        const element = document.querySelector('[data-seq="'+number+'"]');
+        console.log(element);
+        if (element && element.classList.contains("hide")){
+            element.classList.remove('hide');
+            element.classList.add('show');
+          } else if (element){
+            element.classList.remove('show');
+            element.classList.add('hide');
+          }
+     }
+
+     ////////////////////////////////////
+     async function reverseElements(){
+        for (const element of animateElements){
+          if (element.classList.contains("hide")){
+            element.classList.remove('hide');
+            element.classList.add('show');
+          } else {
+            element.classList.remove('show');
+            element.classList.add('hide');
+          }
+          await wait(100);
+        };
+     }
+ 
+     ///////////////////////////////////
+     function isSelectable(item){
+         return item.dataset.seq;
+     }
+         
+      
+      ]]></script>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Pharaonen</dc:title>
+        <dc:date>20.04.2026</dc:date>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Peter Mollekopf</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:rights>
+          <cc:Agent>
+            <dc:title>Peter Mollekopf</dc:title>
+          </cc:Agent>
+        </dc:rights>
+        <dc:language>de</dc:language>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

@@ -1,0 +1,558 @@
+.blendout {
+    display: none;
+  }
+
+.contentholder {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+article {
+    width: 66vw;
+}
+
+.green {
+    color: white;
+    background-color: green;
+}
+
+.red {
+    color: white;
+    background-color: red;
+}
+
+.section_frame {
+    display: grid;
+    grid-template-columns: 6% 6% 6% 6% 22% 22% 25%;
+    grid-template-areas: "slug slug slug slug slug slug sectionbuttons"
+                         "sectid authorid gruppe typeid copiedquote style ."
+                         ;
+    align-items: center;
+    gap: 1%;
+    border: solid 1px;
+    padding: 15px;
+    margin-bottom: 2em;
+}
+
+.collectionsection_frame {
+    display: grid;
+    grid-template-columns: 20% 20% 20% 25%;
+    grid-template-areas: "collectionid sectionid sequence collectionsectionbuttons"
+                         ;
+    align-items: center;
+    gap: 1%;
+    border: solid 1px;
+    padding: 15px;
+    margin-bottom: 2em;
+}
+
+.gri_collectionssectionsbuttons {
+    grid-area: collectionsectionbuttons;
+    justify-self: end;
+}
+
+.gri_collectionid {
+    grid-area: collectionid;
+}
+
+.grid_sectionid {
+    grid-area: sectionid;
+}
+
+
+.grid_sequence {
+    grid-area: sequence;
+}
+
+.search-container {
+    background-color: #FFF;
+    position: relative;
+    border: solid 1px gray;
+    display: flex;
+  }
+  .search-box {
+    background-color: transparent;
+    outline: none;
+    height: inherit;
+    font-size: inherit;
+    border: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 90%;
+  }
+  .search-button {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 14%;
+    right: 0px;
+    top: 0px;
+    color: #FFF;
+    outline: 0;
+  }
+
+input::file-selector-button {
+    display:none;
+}
+
+input+span::after {
+    content: '...';
+}
+
+input+span {
+    position: relative;
+    margin-right: -2rem;
+}
+
+.search-box:after {
+    content: '...';
+}
+
+
+
+.textform {
+    display: grid;
+    grid-template-columns: 4% 3% 5% 25% 25% 15% 19%;
+    grid-template-areas: "id sequence spras  type type_style . textbuttons"
+                         "menutext menutext menutext menutext menutext_style ismenu biblecode"
+                         "isvideo . image image imagepositiontext imagepositiontext imagepositiontext"
+                         "folioisvideo . foliobackgroundimage foliobackgroundimage foliobackgroundimagecss foliobackgroundimagecss foliobackgroundimagecss"
+                         "imagetext imagetext imagetext imagetext imagetext_style width height"
+                         "header header header header header header_style header_style"
+                         "linktext linktext linktext linktext_style link link link"
+                         "text text text text text text text_style"
+                         "folionotes folionotes folionotes folionotes folionotes folionotes folionotes";
+    align-items: center;
+    gap: 1em;
+}
+
+.accheader_1 {
+    display: flex;
+    border: solid 1px;
+    width: 104%;
+    margin-bottom: 1rem;
+    background-color: lightgray;
+}
+
+.accheader_2 {
+    display: flex;
+    border: solid 1px;
+    width: 104%;
+    margin-bottom: 1rem;
+    background-color: lightblue;
+}
+
+.secttexts_frame {
+    margin-left: 1rem;
+}
+
+.gri_sectionstexts {
+    display: grid;
+    grid-template-columns: 60% 43%;
+    grid-template-areas: "secttextfields secttextbuttons";
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 1rem;
+}
+
+.secttextform {
+    display: grid;
+    grid-template-columns: 6% 6% 6% 50% 31%;
+    grid-template-areas: "sectid textid sequence slug buttons";
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 1rem;
+}
+
+.gri_sectionsid {
+    display: flex;
+    flex-direction: column;
+    grid-area: sectid;
+}
+
+.gri_textsid {
+    display: flex;
+    flex-direction: column;
+    grid-area: "textid";
+}
+
+.gri_secttext_sequence {
+    display: flex;
+    flex-direction: column;
+    grid-area: "sequence";
+}
+
+.gri_secttext_slug {
+    display: flex;
+    flex-direction: column;
+    grid-area: "slug";
+}
+
+.secttextform label {
+  font-size: 60%;
+}
+
+.accheader_arrow {
+    flex: 0 0 1.5rem;
+}
+
+.accheader_content_secttext {
+    flex: 10;
+    display: grid;
+    grid-template-columns: 4vw 4vw 4vw 55vw;
+    grid-template-areas: "sectionsid textsid sequence slug"
+                         ;
+    grid-gap: .25rem;
+    font-size: .85rem;
+    align-content: center;
+}
+
+.accheader_content_text {
+    flex: 10;
+    display: grid;
+    grid-template-columns: 4vw 4vw 4vw 55vw;
+    grid-template-areas: "id spras type desc"
+                         ;
+    grid-gap: .25rem;
+    font-size: .85rem;
+    align-content: center;
+}
+
+.accheader_gri_id {
+    grid-area: id;
+}
+
+.accheader_gri_sectionsid {
+    grid-area: sectionsid;
+}
+
+.accheader_gri_textsid {
+    grid-area: textsid;
+}
+
+.accheader_gri_sequence {
+    grid-area: sequence;
+    padding-left: 1rem;
+}
+
+.accheader_gri_sectionsslug {
+    grid-area: slug;
+    padding-left: 1rem;
+}
+
+.accheader_gri_spras {
+    grid-area: spras;
+    padding-left: 1rem;
+}
+
+.accheader_gri_type {
+    grid-area: type;
+    padding-left: 1rem;
+}
+
+.accheader_gri_desc {
+    grid-area: desc;
+    padding-left: 1rem;
+}
+
+.accheader_gri_slug {
+    grid-area: slug;
+    padding-left: 1rem;
+}
+
+.ui-accordion-header-collapsed .accheader_arrow:before {
+    font-family: "FontAwesome";
+    font-weight: 400;
+    content: "\f054";
+    color: var(--clr_bluedark);
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.ui-accordion-header-active .accheader_arrow:before {
+    font-family: "FontAwesome";
+    font-weight: 400;
+    content: "\f078";
+    color: var(--clr_bluedark);
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+
+.group_frame {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5rem;
+}
+
+.textform {
+    margin-top: .3rem;
+    margin-bottom: .3rem;
+}
+
+
+
+.section_frame label, .text_image_frame label {
+    font-size: 60%;
+}
+
+.section_frame input, .text_image_frame input {
+    width: 100%;
+}
+
+
+
+.section_frame select, .text_image_frame select {
+    width: 100%;
+}
+
+.section_frame textarea, .text_image_frame textarea {
+    width: 100%;
+    height: 10vw;
+}
+
+.textbutton, .collectionbutton, .sectionbutton {
+    background: none;
+    border: none;
+}
+
+.textbutton:not(:disabled){
+    cursor: pointer;
+}
+
+.textbutton:disabled {
+    opacity: .2;
+}
+
+.collectionbutton:not(:disabled){
+    cursor: pointer;
+}
+
+.collectionbutton:disabled {
+    opacity: .2;
+}
+
+.sectionbutton:not(:disabled){
+    cursor: pointer;
+}
+
+.sectionbutton:disabled {
+    opacity: .2;
+}
+
+.gri_foliobackgroundimage {
+    grid-area: foliobackgroundimage;
+}
+
+.gri_foliobackgroundimagecss {
+    grid-area: foliobackgroundimagecss;
+}
+
+.inputbutton {
+    display: flex;
+}
+
+.gri_type_style {
+    grid-area: type_style;
+}
+
+.gri_width {
+    grid-area: width;
+}
+
+.gri_height {
+    grid-area: height;
+}
+
+.gri_type {
+    grid-area: type;
+}
+
+.gri_slug {
+    grid-area: slug;
+}
+
+.gri_sectionbuttons {
+    grid-area: sectionbuttons;
+    justify-self: end;
+}
+
+.gri_sequence {
+    grid-area: sequence;
+}
+
+.gri_textbuttons {
+    grid-area: textbuttons;
+    display: flex;
+    flex-direction: row;
+    justify-self: end;
+}
+
+.gri_secttextbuttons {
+    display: flex;
+    flex-direction: row;
+    justify-self: end;
+    grid-area: buttons;
+}
+
+.gri_gruppe {
+    grid-area: gruppe;
+}
+
+.gri_biblecode {
+    grid-area: biblecode;
+}
+
+.gri_id {
+    grid-area: id;
+}
+.gri_authorid {
+    grid-area: authorid;
+}
+.gri_spras {
+    grid-area: spras;
+}
+.gri_type {
+    grid-area: type;
+}
+.gri_copiedquote {
+    grid-area: copiedquote;
+}
+.gri_sequence {
+    grid-area: sequence;
+}
+.gri_style {
+    grid-area: style;
+}
+.gri_menutext {
+    grid-area: menutext;
+}
+.gri_menutext_style {
+    grid-area: menutext_style;
+}
+
+.gri_header_style {
+    grid-area: header_style;
+}
+
+.gri_linktext_style {
+    grid-area: linktext_style;
+}
+
+.gri_text_style {
+    grid-area: text_style;
+}
+
+.gri_image {
+    grid-area: image;
+}
+
+.gri_isvideo {
+  grid-area: isvideo;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gri_folioisvideo {
+  grid-area: folioisvideo;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gri_ismenu {
+    grid-area: ismenu;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gri_isfoliobackground {
+    grid-area: isfoliobackground;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+.checkbox {
+    transform: scale(2);
+}
+
+.gri_imagetext {
+    grid-area: imagetext;
+}
+.gri_imagetext_style {
+    grid-area: imagetext_style;
+}
+.gri_imagepositiontext {
+    grid-area: imagepositiontext;
+}
+.gri_header {
+    grid-area: header;
+}
+.gri_linktext {
+    grid-area: linktext;
+}
+.gri_link {
+    grid-area: link;
+}
+.gri_text {
+    grid-area: text;
+}
+.gri_folionotes {
+    grid-area: folionotes;
+}
+
+.buttons {
+    margin-top: 1vw;
+}
+
+.buttons_sections {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.listheaderbutton button{
+    border-radius: 15px;
+    border-style: solid;
+    font-size: 75%;
+    padding: 5px;
+    border-width: 1px;
+    box-shadow: 0 4px #999;
+  }
+/* Modal POPUP */
+::backdrop {
+    background-image: linear-gradient(
+      45deg,
+      magenta,
+      rebeccapurple,
+      dodgerblue,
+      green
+    );
+    opacity: 0.5;
+  }
+
+.input .inputfield {
+    display:flex;
+    flex-direction: column;
+    padding-bottom: 10px;
+}
+
+input:disabled {
+    color: black;
+}
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}

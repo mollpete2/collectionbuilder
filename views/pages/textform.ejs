@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <%- include('../partials/head'); %>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_sections.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_dialog.css" type="text/css" rel="stylesheet"> 
+    <link href="/froala-editor/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/froala-editor/js/froala_editor.pkgd.min.js"></script>
+    <script type="text/javascript" src="/jquery-ui-1.13.3/jquery-ui.min.js"></script>
+    <!-- <script type="text/css" rel="stylesheet" href="/jquery-ui-1.13.3/jquery-ui.min.css"></script> -->
+    <script>
+        // Variable
+        
+       // Editor 
+        FroalaEditor.DefineIcon('insertHTML', {NAME: 'plus', SVG_KEY: 'add'});
+        FroalaEditor.RegisterCommand('insertHTML', {
+            title: 'Opacity 20%',
+            focus: true,
+            undo: true,
+            refreshAfterCallback: true,
+            callback: function () {
+                this.html.insert('<span class=\'blendout\'>' + getSelection() + '</span>');
+                this.undo.saveStep();
+                }
+        });
+    </script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_texts.js"></script>
+</head>
+<body class="container">
+<header>
+    <%- include('../partials/header'); %>
+</header>
+
+<main> 
+    <script>populateMultiMessages(<%- JSON.stringify(mess) %>)</script>   
+    
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listtexts/#listitem_<%- textid %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+     
+    <!-- ab hier Texte (Bilder) -->
+    <div id="groupframe" class="group_frame" data-cnttxt="<%- cnttxt %>">
+    <%  var cnttxt = 0;
+        var txtspras;
+        var texttype;
+        var textspras;
+    %>    
+    <% if (texts.data) { %>
+    <% texts.data.forEach(function(text){ %>
+        <% cnttxt = cnttxt + 1; %> 
+        <form id="textform_<%- cnttxt %>" class="textform" method="POST" data-textcnt="<%- cnttxt %>">
+            <div class="accheader">
+                <span class="accheader_arrow"></span>
+                <div class="accheader_content">
+                    <span class="accheader_gri_id"><%- text.id %></span>
+                    <span class="accheader_gri_spras" id="accheaderspras_<%- cnttxt %>"><%- text.spras %></span>
+                    <span class="accheader_gri_type" id="accheadertype_<%- cnttxt %>"><%- text.type %></span>
+                    <span class="accheader_gri_desc" id="accheaderdesc_<%- cnttxt %>"></span>
+                </div>
+            </div>    
+            <div class="text_image_frame" id="text_image_frame_<%- cnttxt %>" data-mode="update" data-textsid="<%- text.id  %>" data-spras="<%- text.spras %>" data-spras="<%- text.type %>" data-db="1">    
+                <div class="gri_textbuttons textbuttonframe_<%- cnttxt %>">
+                    <span>
+                        <button type="button" class="savebutton textbutton" name="save_text_<%- cnttxt %>" onclick="updatetext('textform_<%- cnttxt %>','<%- cnttxt %>')" disabled>
+                            <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="cancelbutton textbutton" name="cancel_text_<%- cnttxt %>" onclick="restoretextsfields(<%- cnttxt %>)" disabled>
+                            <img class="textbuttons" name="cancel_text_<%- cnttxt %>" src="/assets/images/cancel_button_1.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="copybutton textbutton" name="copy_text_<%- cnttxt %>" onclick="copytext(<%- text.id %>,<%- cnttxt %>)">
+                            <img  src="/assets/images/copysheet1.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="translatebutton textbutton" name="translate_title_<%- cnttxt %>" onclick="translatetext(<%- text.id %>,<%- cnttxt %>)">
+                            <img  src="/assets/images/translatebutton.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="updatebutton textbutton" name="update_text_<%- cnttxt %>" onclick="maketextfieldseditable(<%- cnttxt %>)" >
+                            <img src="/assets/images/bleistift_2.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                    <span>
+                        <button type="button" class="deletebutton textbutton" name="delete_text_<%- cnttxt %>" onclick="deletetext(<%- cnttxt %>)">
+                            <img class="textbuttons" name="delete_text_<%- cnttxt %>" src="/assets/images/muelleimer.svg" width="48px" height="48px">
+                        </button>
+                    </span> 
+                </div>
+                <div class="gri_id">
+                    <label for="id">TextId: </label>
+                    <input name="id" id="id_<%- cnttxt %>" type="text" value="<%- text.id %>" class="keyfieldid" inert required>
+                </div>
+                <div class="gri_spras">
+                    <label for="spras">LangId: </label>
+                    <select name="spras" id="spras_<%- cnttxt %>" class="keyfield" value="<%- text.spras %>" inert required>
+                        <option value="0">Sprache:</option>
+                        <% selspras.forEach(function(sellang) { %>
+                            <% if (sellang.id === text.spras){ textspras = text.spras %>
+                                <option value="<%- sellang.id %>" selected ><%- sellang.spras %></option> 
+                            <% } else { %> <option value="<%- sellang.id %>" ><%- sellang.spras %></option> 
+                            <% }; %>
+                        <% }); %> 
+                    </select>
+                </div>
+                <div class="gri_type">
+                    <label for="type">Text Typ: </label>
+                    <select name="type" id="type_<%- cnttxt %>"  class="editable" inert required>
+                        <option value="0">Text-Type:</option>
+                        <% seltypes.forEach(function(seltexttype) { %>
+                            <% if (seltexttype.id === text.type ){ texttype = text.type; %>
+                                <option value="<%- seltexttype.id %>" selected ><%- seltexttype.type %></option> 
+                            <% } else { %> <option value="<%- seltexttype.id %>" ><%- seltexttype.type %></option> 
+                            <% }; %>
+                        <% }); %> 
+                    </select>
+                    <!-- <input type="hidden" name="type" value="<%- texttype %>"> -->
+                </div>
+                <div class="gri_type_style">
+                    <label for="type_style">Section CSS-Klasse: </label>
+                    <input name="type_style" id="type_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.type_style %>" readonly>
+                </div>
+                <div class="gri_header">
+                    <label for="header">Text Header: </label>
+                    <input name="header" id="header_<%- cnttxt %>" class="editable" type="text" value="<%- text.header %>" readonly>
+                </div>
+                <div class="gri_header_style">
+                    <label for="header_style">Headertext CSS: </label>
+                    <input name="header_style" id="header_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.header_style %>" readonly>
+                </div>
+                <div class="gri_linktext">
+                    <label for="linktext">Linktext: </label>
+                    <input name="linktext" id="linktext_<%- cnttxt %>" class="editable" type="text" value="<%- text.linktext %>" readonly>
+                </div>
+                <div class="gri_linktext_style">
+                    <label for="linktext_style">Linktext CSS: </label>
+                    <input name="linktext_style" id="linktext_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.linktext_style %>" readonly>
+                </div>
+                <div class="gri_link">
+                    <label for="link">Link: </label>
+                    <input name="link" id="link_<%- cnttxt %>" class="editable" type="text" value="<%= text.link %>" readonly>
+                </div>
+                <div class="gri_menutext">
+                    <label for="menutext">Menütext: </label>
+                    <input name="menutext" id="menutext_<%- cnttxt %>" class="editable" type="text" value="<%- text.menutext %>" readonly>
+                </div>
+                <div class="gri_menutext_style">
+                    <label for="menutext_style">Menutext CSS: </label>
+                    <input name="menutext_style" id="menutext_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.menutext_style %>" readonly>
+                </div>
+                <div class="gri_ismenu">
+                    <label for="ismenu">Menu: </label>
+                    <input name="ismenu" id="ismenu_<%- cnttxt %>" class="editable" type="number" maxlength="1" value="<%- text.ismenu %>" readonly>
+                </div>
+                <div class="gri_biblecode">
+                    <label for="biblecode">Bible Code: </label>
+                    <input name="biblecode" id="biblecode_<%- cnttxt %>" class="editable" type="text" value="<%= text.biblecode %>" readonly>
+                </div>
+                <div class="gri_image">
+                    <label for="image">Text Image: </label>
+                    <div class="search-container">
+                        <input name="image" id="image_<%- cnttxt %>" class="editable search-box" placeholder="Search For a Image.." type="text" value="<%- text.image %>" readonly>
+                        <input type="file" class="search-button textbutton editable" id="searchbutton_<%- cnttxt %>" disabled>
+                    </div>
+                </div>
+                <div class="gri_isvideo">
+                    <label for="isvideo">Video: </label>
+                    <input name="isvideo" id="isvideo_<%- cnttxt %>" class="editable checkbox" type="checkbox" onclick='handleClick(this);' value="<%- text.isvideo %>" <% if (text.isvideo == 1) { %>checked <% }; %> inert >
+                </div>
+                <div class="gri_isfoliobackground">
+                    <label for="isfoliobackground">FBgr: </label>
+                    <input name="isfoliobackground" id="isfoliobackground_<%- cnttxt %>" class="editable checkbox" type="checkbox" onclick='handleClick(this);' value="<%- text.isfoliobackground %>" <% if (text.isfoliobackground == 1) { %>checked <% }; %> inert >
+                </div>
+                <div class="gri_imagetext">
+                    <label for="imagetext">Image Text: </label>
+                    <input name="imagetext" id="imagetext_<%- cnttxt %>" class="editable" type="text" value="<%- text.imagetext %>" readonly>
+                </div>
+                <div class="gri_imagetext_style">
+                    <label for="imagetext_style">Imagetext CSS: </label>
+                    <input name="imagetext_style" id="imagetext_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.imagetext_style %>" readonly>
+                </div>
+                <div class="gri_imagepositiontext">
+                    <label for="imagepositiontext">Image CSS: </label>
+                    <input name="imagepositiontext" id="imagepositiontext_<%- cnttxt %>" class="editable" type="text" value='<%- text.imagepositiontext %>' readonly>
+                </div>
+                <div class="gri_text">
+                    <label for="text">Text: </label>
+                    <textarea name="text" id="text_<%- cnttxt %>" class="editable editor" readonly><%- text.text %></textarea>
+                </div>
+                <div class="gri_text_style">
+                    <label for="text_style">Text CSS: </label>
+                    <input name="text_style" id="text_style_<%- cnttxt %>" class="editable" type="text" value="<%- text.text_style %>" readonly>
+                </div>
+                <div class="gri_folionotes">
+                    <label for="folionotes">Folio Notes: </label>
+                    <textarea name="folionotes" id="folionotes_<%- cnttxt %>" class="editable editor" readonly><%- text.folionotes %></textarea>
+                </div>
+                <div class="gri_width">
+                    <label for="width">Breite: </label>
+                    <input name="width" id="width_<%- cnttxt %>" class="editable" type="text" value="<%- text.width %>" readonly>
+                </div>
+                <div class="gri_height">
+                    <label for="height">Höhe: </label>
+                    <input name="height" id="height_<%- cnttxt %>" class="editable" type="text" value="<%- text.height %>" readonly>
+                </div>
+                <script> 
+                    var editor<%- cnttxt %> = new FroalaEditor('#text_<%- cnttxt %>', {
+                            enter: FroalaEditor.ENTER_BR,
+                            toolbarInline: false,
+                            // Add the custom buttons in the toolbarButtons list, after the separator.
+                            toolbarButtons: [['undo', 'redo' ,'formatOL','formatUL','italic' ,'bold', 'underline', 'html', 'superscript', 'subscript','fontAwesome', 'paragraphFormat', 'align', 'outdent', 'indent'],['insertHTML']],
+                            
+                        }, 
+                        function(){turnoffeditor(editor<%- cnttxt %>);}
+                    );  
+                </script>
+                <script> 
+                    var folioeditor<%- cnttxt %> = new FroalaEditor('#folionotes_<%- cnttxt %>', {
+                            enter: FroalaEditor.ENTER_BR,
+                            toolbarInline: false,
+                            // Add the custom buttons in the toolbarButtons list, after the separator.
+                            toolbarButtons: [['undo', 'redo' ,'formatOL','formatUL','italic' ,'bold', 'underline', 'html', 'superscript', 'subscript','fontAwesome', 'paragraphFormat', 'align', 'outdent', 'indent'],['insertHTML']],
+                            
+                        }, 
+                        function(){turnoffeditor(folioeditor<%- cnttxt %>);}
+                    );  
+                </script>
+                <script> 
+                    
+                </script>
+            </div> 
+        </form> 
+        <script>setTextAccHeaderDesc(<%- cnttxt %>)</script>  
+    <% }); %>
+    <% } %>
+    </div> 
+<script>
+    $( function() {
+        $( "#groupframe" ).accordion({
+            heightStyle: "content",
+            header: ".accheader",
+            animate: 500,
+            active: false,
+            collapsible: true,
+        });
+    } );
+</script>
+<script>
+    setDataCnttxt(<%- cnttxt %>);
+</script>
+</main>
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+<script>document.addEventListener('DOMContentLoaded', addTextEventsAfterDocumentLoad() )</script>
+
+</body>
+</html>

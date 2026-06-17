@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <title><%- colltitle.title %></title>
+
+    <meta name="description" content="A framework for collection thoughts, quotes, bibleverses and present them easily">
+    <meta name="author" content="Peter Mollekopf">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" type="text/css" href="/reveal.js/dist/reset.css">
+    <link rel="stylesheet" type="text/css" href="/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" type="text/css" href="/reveal.js/dist/theme/white.css" id="theme">
+    <link rel="stylesheet" type="text/css" href="/reveal.js/plugin/appearance/appearance.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <link rel="stylesheet" type="text/css" href="/reveal.js/plugin/highlight/monokai.css">
+    <link href="/assets/styles/<%- cssfile  %>" type="text/css" rel="stylesheet"> 
+    <script type="text/javascript" src="/assets/scripts/formroutines_collectionbuilder.js"></script>
+</head>
+
+<body>
+    <% var videocnt = 0; %>
+    <div class="reveal">
+      <div class="slides">
+        <% collsects.forEach(function(section) { %>
+          <section data-background-image="/assets/images/<%- colltitle.foliobackgroundimage %>"
+          <% if (colltitle.imgcss !== '' && colltitle.imgcss !== null && typeof colltitle.imgcss !== 'undefined'){ %>
+            <% Object.keys(colltitle.imgcss).forEach(function(key) { %>
+                <%- key %>="<%- colltitle.imgcss[key] %> "
+            <% });  %>
+          <% }; %>   
+          > 
+            <% if (typeof section.groupitems !== 'undefined') { %>
+              <% section.groupitems.forEach(function(sect) { %>
+                
+                <!-- <section class="<%= sect.type_style  %>" data-collsectionid="<%- sect.collsectionid %>"  data-spras="<%- sect.spras %>"  data-counter="<%- sect.counter %>" >     -->
+                <section  
+                        data-collsectionid="<%- sect.collsectionid %>"  
+                        data-spras="<%- sect.spras %>"  
+                        data-counter="<%- sect.counter %>" 
+                        data-menu-title="<%- sect.menutext %>" 
+                        <% if (sect.foliobackgroundimagecss !== "" && sect.foliobackgroundimagecss !== null){ %>
+                            <%   let foliobackgroundimagecss = JSON.parse(sect.foliobackgroundimagecss); %>
+                                <% Object.keys(foliobackgroundimagecss).forEach(function(key) { %>
+                                    <%- key %>="<%- foliobackgroundimagecss[key] %>"
+                                <% });  %>
+                                <% if (sect.foliobackgroundimage !== "" && sect.foliobackgroundimage !== null){ %>
+                                data-background-image="/assets/images/<%- sect.foliobackgroundimage %>"  
+                                <% }; %>                 
+                        <% }; %>
+                        >    
+                    <aside class="notes">
+                        <div><%- sect.folionotes %></div>
+                    </aside>
+                    <!-- Menutext -->
+                    <% if (sect.menutext !== '' && typeof sect.menutext !== 'undefined' && sect.menutext !== null && sect.ismenu !== 3) { %> 
+                        <div class="menutextslide <%- sect.menutext_style %>"><h2><%- sect.menutext %></h2></div>
+                    <% }; %>    
+                    <div class="<%= sect.type_style  %>">
+                    <!-- HEADER -->
+                    <% if (sect.header) { %>
+                        <div class=" <%= sect.header_style %>">
+                            <%- sect.header %>
+                        </div>
+                    <% } ; %>
+                  <!-- Text -->
+                  <% if (sect.text !== null) { %> 
+                      <div class="<%- sect.text_style %>">
+                          <% if (sect.type === 5 || sect.type === 3) { %>
+                              <h1 class="animate__fadeInUp animate__faster baseline" data-split="words" 
+                                  data-delay="80"
+                                  data-container-delay="0">
+                          <% }; %>    
+                          <% if (sect.type === 6 || sect.type === 4) { %>
+                              <h2 class="animate__fadeInUp animate__faster baseline" data-split="words" 
+                                  data-delay="80"
+                                  data-container-delay="0">
+                          <% }; %>    
+                      <!-- bei Quotes Link klein voranstellen, sonst Link nach dem Text -->
+                      <% if (sect.linktext !== null && sect.type === 1) { %>
+                          <sup><a href="<%- sect.link %>" target="_blank"><%- sect.linktext %></a></sup>
+                      <% } ; %>
+                          <span class=" <%= sect.text_style %>">
+                              <!-- BILD / VIDEO -->
+                              <%if (sect.image) { %>
+                                  <figure class="<%= sect.imagepositiontext  %>">
+                                      <%if (sect.isvideo === 1) { %>
+                                          <div class="video-container <%= sect.imagepositiontext  %> film paused r-stretch" id="film-<%= videocnt %>" data-volumelevel="high" style="width: <%= sect.width  %>">
+                                              <div class="video-controls-container">
+                                                  <div class="timeline-container" id="timelinecontainer<%= videocnt %>">
+                                                      <div class="timeline" id="timeline<%= videocnt %>">
+                                                          <div class="thumb-indicator" id="thumb<%= videocnt %>"></div>
+                                                      </div>
+                                                  </div>
+                                                  <div class="vcontrols">
+                                                      <button class="play-pause-btn" id="play<%= videocnt %>">
+                                                          <svg class="play-icon" viewBox="0 0 24 24">
+                                                          <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+                                                          </svg>
+                                                          <svg class="pause-icon" viewBox="0 0 24 24">
+                                                          <path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                                                          </svg>
+                                                      </button>
+                                                      <div class="volume-container">
+                                                          <button class="mute-btn" id="mute<%= videocnt %>">
+                                                          <svg class="volume-high-icon" id="high<%= videocnt %>" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                                                          </svg>
+                                                          <svg class="volume-low-icon" id="low<%= videocnt %>" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M5,9V15H9L14,20V4L9,9M18.5,12C18.5,10.23 17.5,8.71 16,7.97V16C17.5,15.29 18.5,13.76 18.5,12Z" />
+                                                          </svg>
+                                                          <svg class="volume-muted-icon" id="muted<%= videocnt %>" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z" />
+                                                          </svg>
+                                                          </button>
+                                                          <input class="volume-slider" id="volumeslider<%= videocnt %>" type="range" min="0" max="1" step="any" value="1">
+                                                      </div>
+                                                      <div class="duration-container" id="duration<%= videocnt %>">
+                                                          <div class="current-time" id="current<%= videocnt %>">0:00</div>
+                                                          /
+                                                          <div class="total-time" id="total<%= videocnt %>"></div>
+                                                      </div>
+                                                      <button class="speed-btn slowdown" id="slowdown<%= videocnt %>">
+                                                          <svg height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                                                              <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/>
+                                                          </svg>
+                                                      </button>
+                                                      <button class="speed-btn wide-btn" id="speeddisplay<%= videocnt %>" disabled>
+                                                          1x
+                                                      </button>
+                                                      <button class="speed-btn speedup" id="speedup<%= videocnt %>">
+                                                          <svg height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                                                              <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>
+                                                          </svg>
+                                                      </button>
+                                                      <button class="mini-player-btn" id="mini<%= videocnt %>">
+                                                          <svg viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h9v6h-9z"/>
+                                                          </svg>
+                                                      </button>
+                                                      <button class="theater-player-btn" id="theater<%= videocnt %>">
+                                                          <svg class="tall" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M19 6H5c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H5V8h14v8z"/>
+                                                          </svg>
+                                                          <svg class="wide" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M19 7H5c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 8H5V9h14v6z"/>
+                                                          </svg>
+                                                      </button>
+                                                      <button class="full-screen-btn" id="full<%= videocnt %>">
+                                                          <svg class="open" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                                                          </svg>
+                                                          <svg class="close" viewBox="0 0 24 24">
+                                                              <path fill="currentColor" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+                                                          </svg>
+                                                      </button>
+                                                  </div>
+                                              </div>
+                                              <video class="video-player" id="video<%= videocnt %>" src="/assets/images/<%= sect.image %>"></video>
+                                          </div>
+                                          <% videocnt++ ; %>
+                                      <% } else if (sect.image.includes('svg') ){ %>
+                                          <object class="" data="/assets/images/<%= sect.image %>" width="<%= sect.width  %>" height="<%= sect.height  %>" ></object>
+                                      <% } else { %>
+                                          <img class="" src="/assets/images/<%= sect.image %>" alt="<%= sect.imagetext %>" width="<%= sect.width %>" height="<%= sect.height %>">                               
+                                      <% } ; %>
+                                      <!-- MEDIATEXT -->
+                                      <% if (sect.imagetext !== null ) { %> 
+                                          <figcaption class=" <%- sect.imagetext_style %>">
+                                              <%- sect.imagetext %>
+                                          </figcaption>
+                                      <% }; %>
+                                  </figure>
+                              <% } %>   
+                              <span class="blend "><%- sect.text %></span>
+                          </span>  
+                          <% if (sect.type === 5 || sect.type === 3) { %>
+                              </h1>
+                          <% }; %> 
+                          <% if (sect.type === 6 || sect.type === 4) { %>
+                              </h2>
+                          <% }; %>  
+                          
+                      </div>
+                      <% if (sect.linktext !== null && sect.type !== 1) { %>
+                          <div class="<%- sect.linktext_style  %>">
+                              <a href="<%- sect.link %>" target="_blank" ><%- sect.linktext %></a>
+                          </div>
+                      <% } ; %>
+                  <% } else if (sect.image !== null) { %>
+                  <!-- kein Text, nur Bilder -->
+                  <figure class="<%= sect.imagepositiontext %>">
+                      <%if (sect.secttype === 15) { %>
+                          <div class=" <%= sect.sectclass  %> film paused" data-volumelevel="low" id="film-<%= videocnt %>">
+                              <div class="video-controls-container">
+                                  <div class="timeline-container" id="timelinecontainer<%= videocnt %>">
+                                      <div class="timeline" id="timeline<%= videocnt %>">
+                                          <div class="thumb-indicator" id="thumb<%= videocnt %>"></div>
+                                      </div>
+                                  </div>
+                                  <div class="vcontrols">
+                                      <button class="play-pause-btn" id="play<%= videocnt %>">
+                                          <svg class="play-icon" viewBox="0 0 24 24">
+                                          <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+                                          </svg>
+                                          <svg class="pause-icon" viewBox="0 0 24 24">
+                                          <path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                                          </svg>
+                                      </button>
+                                      <div class="volume-container">
+                                          <button class="mute-btn" id="mute<%= videocnt %>">
+                                          <svg class="volume-high-icon" id="high<%= videocnt %>" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                                          </svg>
+                                          <svg class="volume-low-icon" id="low<%= videocnt %>" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M5,9V15H9L14,20V4L9,9M18.5,12C18.5,10.23 17.5,8.71 16,7.97V16C17.5,15.29 18.5,13.76 18.5,12Z" />
+                                          </svg>
+                                          <svg class="volume-muted-icon" id="muted<%= videocnt %>" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z" />
+                                          </svg>
+                                          </button>
+                                          <input class="volume-slider" id="volumeslider<%= videocnt %>" type="range" min="0" max="1" step="any" value="1">
+                                      </div>
+                                      <div class="duration-container" id="duration<%= videocnt %>">
+                                          <div class="current-time" id="current<%= videocnt %>">0:00</div>
+                                          /
+                                          <div class="total-time" id="total<%= videocnt %>"></div>
+                                      </div>
+                                      <button class="speed-btn slowdown" id="slowdown<%= videocnt %>">
+                                          <svg height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                                              <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/>
+                                          </svg>
+                                      </button>
+                                      <button class="speed-btn wide-btn" id="speeddisplay<%= videocnt %>" disabled>
+                                          1x
+                                      </button>
+                                      <button class="speed-btn speedup" id="speedup<%= videocnt %>">
+                                          <svg height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                                              <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>
+                                          </svg>
+                                      </button>
+                                      <button class="mini-player-btn" id="mini<%= videocnt %>">
+                                          <svg viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h9v6h-9z"/>
+                                          </svg>
+                                      </button>
+                                      <button class="theater-player-btn" id="theater<%= videocnt %>">
+                                          <svg class="tall" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M19 6H5c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H5V8h14v8z"/>
+                                          </svg>
+                                          <svg class="wide" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M19 7H5c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 8H5V9h14v6z"/>
+                                          </svg>
+                                      </button>
+                                      <button class="full-screen-btn" id="full<%= videocnt %>">
+                                          <svg class="open" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                                          </svg>
+                                          <svg class="close" viewBox="0 0 24 24">
+                                              <path fill="currentColor" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+                                          </svg>
+                                      </button>
+                                  </div>
+                              </div>
+                              <video class="video-player" id="video<%= videocnt %>" src="/assets/images/<%= sect.image %>"></video>
+                          </div>
+                          <% videocnt++ ; %>
+                      <% } else if (sect.image.includes('svg') ){ %>
+                          <object class="sect.imagepositiontext" data="/assets/images/<%= sect.image %>" width="<%= sect.width  %>" height="<%= sect.height  %>" ></object>
+                             
+                      <% } else { %>
+                          <img class="sect.imagepositiontext" src="/assets/images/<%= sect.image %>" alt="<%= sect.imagetext %>" width="<%= sect.width %>" height="<%= sect.height %>">                               
+                      <% } ; %>
+                      <!-- MEDIATEXT -->
+                      <% if (sect.imagetext !== null ) { %> 
+                          <figcaption class="<%- sect.imagetext_style %>">
+                              <%- sect.imagetext %>
+                          </figcaption>
+                      <% }; %>
+                  </figure>
+                  <% }; %>
+                    </div>
+                </section> 
+              <% }); %>
+            <% }; %>
+          </section>
+        <% }); %>
+        
+
+      </div>
+    </div>
+    <script src="/reveal.js/dist/reveal.js"></script>
+		<script src="/reveal.js/plugin/zoom/zoom.js"></script>
+		<script src="/reveal.js/plugin/notes/notes.js"></script>
+		<script src="/reveal.js/plugin/search/search.js"></script>
+		<script src="/reveal.js/plugin/markdown/markdown.js"></script>
+		<script src="/reveal.js/plugin/highlight/highlight.js"></script>
+        <script src="/reveal.js/plugin/menu/menu.js"></script>
+        <script src="/reveal.js/plugin/appearance/appearance.js"></script>
+		<script>
+
+			// Also available as an ES module, see:
+			// https://revealjs.com/initialization/
+			Reveal.initialize({
+                // Factor of the display size that should remain empty around
+                // the content
+                margin: 0.20,
+                // Bounds for smallest/largest possible scale to apply to content
+                minScale: 0.2,
+                maxScale: 2.0,
+				controls: true,
+                // Help the user learn the controls by providing hints, for example by
+                // bouncing the down arrow when they first encounter a vertical slide
+                controlsTutorial: true,
+                // Determines where controls appear, "edges" or "bottom-right"
+                controlsLayout: 'bottom-right',
+                // Visibility rule for backwards navigation arrows; "faded", "hidden"
+                // or "visible"
+                controlsBackArrows: 'faded',
+                // Display a presentation progress bar
+                        progress: true,
+                // Vertical centering of slides
+                        center: true,
+                // Use 1 based indexing for # links to match slide number (default is zero
+                // based)
+                hashOneBasedIndex: false,
+                // Add the current slide number to the URL hash so that reloading the
+                // page/copying the URL will return you to the same slide
+                hash: false,
+                // Disables the default reveal.js slide layout (scaling and centering)
+                // so that you can use custom CSS layout
+                disableLayout: false,
+                // Can be used to limit the contexts in which the slide number appears
+                // - "all":      Always show the slide number
+                // - "print":    Only when printing to PDF
+                // - "speaker":  Only in the speaker view
+                showSlideNumber: 'all',
+                // Enable support for jump-to-slide navigation shortcuts
+                jumpToSlide: true,
+                // Push each slide change to the browser history.  Implies `hash: true`
+                history: false,
+                // Enable keyboard shortcuts for navigation
+                keyboard: true,
+                // Enable the slide overview mode
+                overview: true,
+                // Loop the presentation
+                loop: false,
+                // Changes the behavior of our navigation directions.
+                //
+                // "default"
+                // Left/right arrow keys step between horizontal slides, up/down
+                // arrow keys step between vertical slides. Space key steps through
+                // all slides (both horizontal and vertical).
+                //
+                // "linear"
+                // Removes the up/down arrows. Left/right arrows step through all
+                // slides (both horizontal and vertical).
+                //
+                // "grid"
+                // When this is enabled, stepping left/right from a vertical stack
+                // to an adjacent vertical stack will land you at the same vertical
+                // index.
+                //
+                // Consider a deck with six slides ordered in two vertical stacks:
+                // 1.1    2.1
+                // 1.2    2.2
+                // 1.3    2.3
+                //
+                // If you're on slide 1.3 and navigate right, you will normally move
+                // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+                // from 1.3 -> 2.3.
+                navigationMode: 'default',
+                // Turns fragments on and off globally
+                fragments: true,
+                // Flags whether to include the current fragment in the URL,
+                // so that reloading brings you to the same fragment position
+                fragmentInURL: true,  
+                // Flags if the presentation is running in an embedded mode,
+                // i.e. contained within a limited portion of the screen
+                embedded: false,
+                // Flags if we should show a help overlay when the question-mark
+                // key is pressed
+                help: true,
+
+                // Flags if it should be possible to pause the presentation (blackout)
+                pause: true,
+
+                // Flags if speaker notes should be visible to all viewers
+                showNotes: false,
+                // Controls automatic progression to the next slide
+                // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+                //           is present on the current slide or fragment
+                // - 1+:     All slides will progress automatically at the given interval
+                // - false:  No auto-sliding, even if data-autoslide is present
+                autoSlide: 0,
+
+                // Stop auto-sliding after user input
+                autoSlideStoppable: true,
+
+                // Use this method for navigation when auto-sliding (defaults to navigateNext)
+                autoSlideMethod: null,
+
+                // Specify the average time in seconds that you think you will spend
+                // presenting each slide. This is used to show a pacing timer in the
+                // speaker view
+                defaultTiming: null,
+
+                // Enable slide navigation via mouse wheel
+                mouseWheel: false,
+
+                // Opens links in an iframe preview overlay
+                // Add `data-preview-link` and `data-preview-link="false"` to customise each link
+                // individually
+                previewLinks: false,
+
+                // Exposes the reveal.js API through window.postMessage
+                postMessage: true,
+
+                // Dispatches all reveal.js events to the parent window through postMessage
+                postMessageEvents: false,
+
+                // Focuses body when page changes visibility to ensure keyboard shortcuts work
+                focusBodyOnPageVisibilityChange: true,
+
+                // Transition style
+                transition: 'slide', // none/fade/slide/convex/concave/zoom
+
+                // Transition speed
+                transitionSpeed: 'default', // default/fast/slow
+
+                // Transition style for full page slide backgrounds
+                backgroundTransition: 'fade', // none/fade/slide/convex/concave/zoom
+
+                // The maximum number of pages a single slide can expand onto when printing
+                // to PDF, unlimited by default
+                pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+
+                // Prints each fragment on a separate slide
+                pdfSeparateFragments: true,
+
+                // Offset used to reduce the height of content within exported PDF pages.
+                // This exists to account for environment differences based on how you
+                // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+                // on precisely the total height of the document whereas in-browser
+                // printing has to end one pixel before.
+                pdfPageHeightOffset: -1,
+
+                // Number of slides away from the current that are visible
+                viewDistance: 3,
+
+                // Number of slides away from the current that are visible on mobile
+                // devices. It is advisable to set this to a lower number than
+                // viewDistance in order to save resources.
+                mobileViewDistance: 2,
+
+                // The display mode that will be used to show slides
+                display: 'block',
+
+                // Hide cursor if inactive
+                hideInactiveCursor: true,
+
+                // Time before the cursor is hidden (in ms)
+                hideCursorTime: 5000,
+                // Can be used to globally disable auto-animation
+                autoAnimate: true,
+
+                // Optionally provide a custom element matcher that will be
+                // used to dictate which elements we can animate between.
+                autoAnimateMatcher: null,
+
+                // Default settings for our auto-animate transitions, can be
+                // overridden per-slide or per-element via data arguments
+                autoAnimateEasing: 'ease',
+                autoAnimateDuration: 1.0,
+                autoAnimateUnmatched: true,
+
+                // CSS properties that can be auto-animated. Position & scale
+                // is matched separately so there's no need to include styles
+                // like top/right/bottom/left, width/height or margin.
+                autoAnimateStyles: [
+                'opacity',
+                'color',
+                'background-color',
+                'padding',
+                'font-size',
+                'line-height',
+                'letter-spacing',
+                'border-width',
+                'border-color',
+                'border-radius',
+                'outline',
+                'outline-offset',
+                ],
+                // Learn about plugins: https://revealjs.com/plugins/
+                plugins: [ RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight, RevealMenu, Appearance ],
+                appearance: {
+                    appearevent: 'slidechanged',
+                    autoappear: true,
+                    autoelements: {
+                        'ul li': 'animate__fadeInLeft',
+                        'ol li': 'animate__fadeInRight',
+                        'object': 'animate__fadeInUp',
+                        'img': 'animate__fadeInUp',
+                        '.menutextslide': 'animate__fadeInDown',
+                        '.bibleheader': 'animate__fadeInDown animate__slow',
+                        '.bibletext': 'animate__fadeInRight',
+                        '.biblelink': 'animate__fadeInUp animate__slow',
+                        '.quoteheader': 'animate__fadeInLeft',
+                        '.quote': 'animate__fadeInUp animate__slow'
+                    }
+                },
+                menu: {
+                    // Specifies which side of the presentation the menu will
+                    // be shown. Use 'left' or 'right'.
+                    side: 'left',
+
+                    // Specifies the width of the menu.
+                    // Can be one of the following:
+                    // 'normal', 'wide', 'third', 'half', 'full', or
+                    // any valid css length value
+                    width: 'normal',
+
+                    // Add slide numbers to the titles in the slide list.
+                    // Use 'true' or format string (same as reveal.js slide numbers)
+                    numbers: true,
+
+                    // Specifies which slide elements will be used for generating
+                    // the slide titles in the menu. The default selects the first
+                    // heading element found in the slide, but you can specify any
+                    // valid css selector and the text from the first matching
+                    // element will be used.
+                    // Note: that a section data-menu-title attribute or an element
+                    // with a menu-title class will take precedence over this option
+                    titleSelector: 'h1, h2, h3, h4, h5, h6',
+
+                    // If slides do not have a matching title, attempt to use the
+                    // start of the text content as the title instead
+                    useTextContentForMissingTitles: false,
+
+                    // Hide slides from the menu that do not have a title.
+                    // Set to 'true' to only list slides with titles.
+                    hideMissingTitles: true,
+
+                    // Adds markers to the slide titles to indicate the
+                    // progress through the presentation. Set to 'false'
+                    // to hide the markers.
+                    markers: true,
+
+                    // Specify custom panels to be included in the menu, by
+                    // providing an array of objects with 'title', 'icon'
+                    // properties, and either a 'src' or 'content' property.
+                    custom: false,
+
+                    // Specifies the themes that will be available in the themes
+                    // menu panel. Set to 'true' to show the themes menu panel
+                    // with the default themes list. Alternatively, provide an
+                    // array to specify the themes to make available in the
+                    // themes menu panel, for example...
+                    //
+                    // [
+                    //     { name: 'Black', theme: 'dist/theme/black.css' },
+                    //     { name: 'White', theme: 'dist/theme/white.css' },
+                    //     { name: 'League', theme: 'dist/theme/league.css' },
+                    //     {
+                    //       name: 'Dark',
+                    //       theme: 'lib/reveal.js/dist/theme/black.css',
+                    //       highlightTheme: 'lib/reveal.js/plugin/highlight/monokai.css'
+                    //     },
+                    //     {
+                    //       name: 'Code: Zenburn',
+                    //       highlightTheme: 'lib/reveal.js/plugin/highlight/zenburn.css'
+                    //     }
+                    // ]
+                    //
+                    // Note: specifying highlightTheme without a theme will
+                    // change the code highlight theme while leaving the
+                    // presentation theme unchanged.
+                    themes: [
+                         { name: 'Black', theme: '/reveal.js/dist/theme/black.css' },
+                         { name: 'White', theme: '/reveal.js/dist/theme/white.css' },
+                         { name: 'League', theme: '/reveal.js/dist/theme/league.css' },
+                        //  {
+                        //    name: 'Dark',
+                        //    theme: 'lib/reveal.js/dist/theme/black.css',
+                        //    highlightTheme: 'lib/reveal.js/plugin/highlight/monokai.css'
+                        //  },
+                        //  {
+                        //    name: 'Code: Zenburn',
+                        //    highlightTheme: 'lib/reveal.js/plugin/highlight/zenburn.css'
+                        //  }
+                    ],
+
+                    // Specifies the path to the default theme files. If your
+                    // presentation uses a different path to the standard reveal
+                    // layout then you need to provide this option, but only
+                    // when 'themes' is set to 'true'. If you provide your own
+                    // list of themes or 'themes' is set to 'false' the
+                    // 'themesPath' option is ignored.
+                    themesPath: '/reveal.js/dist/theme/',
+
+                    // Specifies if the transitions menu panel will be shown.
+                    // Set to 'true' to show the transitions menu panel with
+                    // the default transitions list. Alternatively, provide an
+                    // array to specify the transitions to make available in
+                    // the transitions panel, for example...
+                    // ['None', 'Fade', 'Slide']
+                    transitions: true,
+
+                    // Adds a menu button to the slides to open the menu panel.
+                    // Set to 'false' to hide the button.
+                    openButton: false,
+
+                    // If 'true' allows the slide number in the presentation to
+                    // open the menu panel. The reveal.js slideNumber option must
+                    // be displayed for this to take effect
+                    openSlideNumber: false,
+
+                    // If true allows the user to open and navigate the menu using
+                    // the keyboard. Standard keyboard interaction with reveal
+                    // will be disabled while the menu is open.
+                    keyboard: true,
+
+                    // Normally the menu will close on user actions such as
+                    // selecting a menu item, or clicking the presentation area.
+                    // If 'true', the sticky option will leave the menu open
+                    // until it is explicitly closed, that is, using the close
+                    // button or pressing the ESC or m key (when the keyboard
+                    // interaction option is enabled).
+                    sticky: true,
+
+                    // If 'true' standard menu items will be automatically opened
+                    // when navigating using the keyboard. Note: this only takes
+                    // effect when both the 'keyboard' and 'sticky' options are enabled.
+                    autoOpen: true,
+
+                    // If 'true' the menu will not be created until it is explicitly
+                    // requested by calling RevealMenu.init(). Note this will delay
+                    // the creation of all menu panels, including custom panels, and
+                    // the menu button.
+                    delayInit: false,
+
+                    // If 'true' the menu will be shown when the menu is initialised.
+                    openOnInit: false,
+
+                    // By default the menu will load it's own font-awesome library
+                    // icons. If your presentation needs to load a different
+                    // font-awesome library the 'loadIcons' option can be set to false
+                    // and the menu will not attempt to load the font-awesome library.
+                    loadIcons: true
+                }
+                        
+            });
+
+		</script>
+        <script>document.addEventListener('DOMContentLoaded', setSpanAtBlendOut() )</script>
+        <script>document.addEventListener('DOMContentLoaded', setVideoPlayers() )</script>
+  </body>
+</html>

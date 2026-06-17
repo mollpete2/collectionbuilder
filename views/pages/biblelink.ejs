@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_biblelinks.css" type="text/css" rel="stylesheet"> 
+    <script type="text/javascript" src="/javascripts/formroutines_bibleform.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+</head>
+<body class="container">
+    <header>
+        <%- include('../partials/header'); %>
+        <div class="head1">Bibelverse einlesen</div>
+    </header>
+    <main>
+        <% if (rc === 8) {%> <script> populateMessage('<%- rc %>','<%- error %>','<%- message %>');</script> <%}; %>
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listcollsects/<%- collid %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+    <div class="contentholder">
+        <form method='POST' id="bibleform" class="bibelformular"> 
+            <div id="collection_frame" class="inputfield flex1 .grid_area_collid"> 
+                <label for="collid">CollId</label>
+                <input name='collid' type='text' id="collid" value="<%- collid %>" readonly required> 
+            </div>
+            <div id="spras_frame" class="inputfield flex1 grid_area_spras"> 
+                <label for="spras">Sprache</label>
+                <input name='spras' type='text' id="spras" value="1" readonly required> 
+            </div>
+            <div id="bibles_frame" class="inputfield flex5 grid_area_bibles"> 
+                <label for="bibles">Bibeln</label>
+                <input name='bibles' type='search' id="bibles" list="SelBibles" required> 
+                <datalist id="SelBibles">
+                    <% if (rc === 0){ %> 
+                        <% versions.forEach(function(selvers) { %>
+                            <option data-id="<%- selvers.id %>" id="<%- selvers.name %>" value="<%- selvers.name %>"><%- selvers.name  %></option> 
+                        <% }); %> 
+                    <% } %>   
+                </datalist>
+            </div>
+            <div id="books_frame" class="inputfield flex5 grid_area_books">
+                <label for="books">Bücher</label>
+                <input name='books' type='search' id="books" list="SelBooks" required> 
+                <datalist id="SelBooks">  
+                </datalist>
+            </div>
+            <div id="chapters_frame" class="inputfield flex1 grid_area_chapters">
+                <label for="chapters">Kapitel</label>
+                <input name='chapters' type='search' id="chapters" list="SelChapters" required> 
+            </div>
+            <div id="versefr_frame" class="inputfield flex1 grid_area_versefr">
+                <label for="versefr">Vers</label>
+                <input name='versefr' type='text' id="versefr" required> 
+            </div>
+            <div id="verseto_frame" class="inputfield flex1 grid_area_verseto">
+                <label for="verseto">Vers</label>
+                <input name='verseto' type='text' id="verseto" > 
+            </div>
+            <div class="buttonbibleform grid_area_buttons buttons">
+                <button type="button" class="savebutton biblelink" name="save_bibleverse" onclick="createBibleVerseInDB('EDIT')" title="Holt Bibleverse mit Weiterleitung zur Bearbeitung">
+                    <img  src="/assets/images/diskette_redirect.svg" width="48px" height="48px">
+                </button>
+                <button type="button" class="savebutton biblelink" name="save_bibleverse" onclick="createBibleVerseInDB()" title="Holt Bibelverse und bleibt auf der Maske" >
+                    <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                </button>
+            </div>
+        </form>
+    </div>
+    <script>document.addEventListener('DOMContentLoaded', addEventsAfterDocumentLoad() )</script>
+    </main>
+    <footer>
+        <%- include('../partials/footer'); %> 
+    </footer>
+</body>
+</html>

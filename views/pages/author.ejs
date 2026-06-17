@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+    <head>
+        <%- include('../partials/head'); %>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="text/javascript" src="/assets/scripts/formroutines_collectionbuilder.js"></script>
+        <link href="/assets/styles/collections.css" type="text/css" rel="stylesheet"> 
+    </head>
+<body class="container sitetextcontainer">
+
+<header>
+    <%- include('../partials/sectionmenu'); %>
+</header>
+
+<main>
+    <% text.forEach(function(section) { %>
+        <!-- Title -->
+        <% if (section.type === 5) { %>
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="titleframe">
+                    <div class="<%= section.class  %>">
+                        <h1><%- section.text %></h1>
+                    </div>
+                    <%if (section.image) { %>
+                        <div class="<%= section.imagepositiontext %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+        <% } %>
+        <!-- Subtitle -->
+        <% if (section.type === 6) { %>
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="subtitleframe">
+                    <div class="<%= section.class  %>">
+                        <h2><%- section.text %></h2>
+                    </div>
+                    <%if (section.image) { %>
+                        <div class="<%= section.imagepositiontext %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                        </div>
+                    <% } %> 
+                </div>
+            </section>
+        <% } %>      
+        <!-- Header -->    
+        <% if (section.type === 3) { %>
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="headerframe">
+                    <div class="<%= section.class  %>">
+                        <h1><%- section.text %></h1>
+                    </div>
+                    <% if (section.image) { %>
+                        <div class="<%= section.imagepositiontext %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                        </div>
+                    <% } %>
+                </div>
+            </section> 
+        <% } %>     
+        <!-- SubHeader -->   
+        <% if (section.type === 4) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="subheaderframe">
+                    <div class="<%= section.class  %>">
+                        <h2><%- section.text %></h2>
+                    </div>
+                    <% if (section.image) { %>
+                        <div class="<%= section.imagepositiontext %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                        </div>
+                    <% } %>
+                </div>
+            </section>   
+        <% } %>  
+        <!-- Quote -->    
+        <% if (section.type === 1) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="quoteframe">
+                    <% if (section.header !== null ) { %>
+                        <div class="<%= section.class %> header">
+                            <h3><%- section.header %></h3>
+                        </div>
+                    <% } %>
+                    <div class="<%= section.class  %>">
+                        <% if (section.image  && section.imagepositiontext !== '') { %>
+                            <figure class="<%= section.imagepositiontext %>">
+                                <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                                <% if (section.imagetext !== null ) { %> 
+                                    <figcaption class="<%- section.imagetextcss %>"><%- section.imagetext %></figcaption>
+                                <% }; %>
+                            </figure>
+                        <% } %>
+                        <% if (section.linktext !== null && section.type === 1) { %>
+                            <sup><a href="<%- section.link %>"><%- section.linktext %></a></sup><span class="text"><%- section.text %></span>
+                        <% } else { %>
+                            <span class="text"><%- section.text %></span> 
+                        <% } %>
+                    </div>
+                    <% if (section.image && section.imagepositiontext === '') { %>
+                        <div>
+                            <figure>
+                                <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                                <% if (section.imagetext !== null ) { %> 
+                                    <figcaption><%- section.imagetext %></figcaption>
+                                <% }; %>
+                            </figure>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+        <% } %> 
+        <!-- Link -->    
+        <% if (section.type === 14) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                    <div class="<%= section.class  %>">
+                        <% if (section.linktext !== null && section.type === 14) { %>
+                            <a href="<%- section.link %>"><%- section.linktext %></a>
+                        <% } %>
+                    </div>
+            </section>
+        <% } %> 
+        <!-- Author -->
+        <% if (section.type === 11 ) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="authorframe">
+                    <% if (section.header !== null ) { %>
+                        <div class="sitetextheader">
+                            <h3><%- section.header %></h3>
+                        </div>
+                    <% } %>
+                    <div class="<%= section.class  %>">
+                        <% if (section.image  && section.imagepositiontext !== '') { %>
+                            <figure class="<%= section.imagepositiontext %>">
+                                <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                                <% if (section.imagetext !== null ) { %> 
+                                    <figcaption class="<%- section.imagetextcss %>"><%- section.imagetext %></figcaption>
+                                <% }; %>
+                            </figure>
+                        <% } %>
+                        <% if (section.linktext !== null && section.type === 1) { %>
+                            <sup><a href="<%- section.link %>"><%- section.linktext %></a></sup> <%- section.text %>
+                        <% } else { %>
+                            <div><%- section.text %></div> 
+                        <% } %>
+                    </div>
+                    <% if (section.image !== '' && section.imagepositiontext === '') { %>
+                        <div>
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                            <% if (section.imagetext !== null ) { %> 
+                                <figcaption class="<%- section.imagetextcss %>"><%- section.imagetext %></figcaption>
+                            <% }; %>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+        <% } %> 
+        <!-- Comment -->
+        <% if (section.type === 2 ) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="commentframe">
+                    <% if (!section.header === null ) { %>
+                        <div class="<%= section.class %>">
+                            <h3><%- section.header %></h3>
+                        </div>
+                    <% } %>
+                    <div class="<%= section.class  %> <%- section.class %>">
+                        <% if (section.image  && section.imagepositiontext !== '') { %>
+                            <figure class="<%= section.imagepositiontext %>">
+                                <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                                <% if (section.imagetext !== null ) { %> 
+                                    <figcaption class="<%- section.imagetextcss %>"><%- section.imagetext %></figcaption>
+                                <% }; %>
+                            </figure>
+                        <% } %>
+                        <% if (section.linktext !== null && section.type === 1) { %>
+                            <sup><a href="<%- section.link %>"><%- section.linktext %></a></sup> <%- section.text %>
+                        <% } else { %>
+                            <div><%- section.text %></div> 
+                        <% } %>
+                    </div>
+                    <% if (section.image !== '' && section.imagepositiontext === '') { %>
+                        <div>
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                            <% if (section.imagetext !== null ) { %> 
+                                <figcaption class="<%- section.imagetextcss %>"><%- section.imagetext %></figcaption>
+                            <% }; %>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
+        <% } %> 
+        <!-- Biblevers -->
+        <% if (section.type === 7) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <div class="bibleframe">
+                <% if (section.header !== null ) { %>
+                    <div class="<%= section.class %>">
+                        <h3><%- section.header %></h3>
+                    </div>
+                <% } %>
+                <div class="<%= section.class  %>">
+                    <%if (section.image && section.imagepositiontext !== '') { %>
+                        <img class="<%= section.imagepositiontext %>" src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                    <% }%>
+                    <%if (section.linktext !== null && section.type === 1) { %>
+                        <sup><a href="<%- section.link %>"><%- section.linktext %></a></sup> <%- section.text %>
+                    <% } else { %>
+                        <%- section.text %> 
+                    <% } %>
+                </div>
+                <% if (section.image && section.imagepositiontext === '') { %>
+                    <div>
+                        <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                    </div>
+                <% } %>
+                </div>
+            </section>
+        <% } %> 
+        <!-- groupes -->    
+        <% if (section.gruppe === 1) { %> 
+            <section id="SEC<%= section.collsectionid %>" data-collsectionid="<%- section.collsectionid %>"  data-spras="<%- section.spras %>"  data-counter="<%- section.counter %>">
+                <% if (section.header !== null ) { %>
+                    <div class="quote">
+                        <h3><%- section.header %></h3>
+                    </div>
+                <% } %>
+                <div class="<%-section.class %>">
+                    <% if (section.imagepositiontext === 'inline') { %>
+                        <figure class="<%= section.imagetextcss %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                            <% if (section.imagetext !== null ) { %> 
+                                <figcaption><%- section.imagetext %></figcaption>
+                            <% }; %>
+                        </figure>
+                    <% } %>
+                    <% if (section.linktext !== null ) { %>
+                        <sup><a href="<%- section.link %>"><%- section.linktext %></a></sup> <%- section.text %>
+                    <% } else { %>
+                        <%- section.text %> 
+                    <% } %>
+                </div>
+                <% if (section.image && section.imagepositiontext !== 'inline') { %>
+                    <div class="<%= section.imagetextcss %>">
+                        <figure class="<%= section.imagetextcss %>">
+                            <img src="/assets/images/<%= section.image %>" alt="Bild" width="<%= section.width %>">
+                            <% if (section.imagetext !== null ) { %> 
+                                <figcaption><%- section.imagetext %></figcaption>
+                            <% }; %>
+                        </figure>
+                    </div>
+                <% } %>
+                <div class="<%= section.class %>">
+                    <% if (section.gruppe) { %>
+                    <% section.gruppe.forEach(function(gritem) { %>
+                        <% if (gritem.type === 8) { %>
+                        <figure class="<%= gritem.imagepositiontext %>">
+                            <img src="/assets/images/<%= gritem.image %>" alt="<%= gritem.imagetext %>" width="<%= gritem.width %>" height="<%= gritem.height %>" class="<%- gritem.imagetextcss %>">
+                            <% if (gritem.imagetext !== null ) { %> 
+                                <figcaption class="<%- gritem.imagetextcss  %>"><%- gritem.imagetext %></figcaption>
+                            <% }; %>
+                        </figure>
+                        <% }  %>
+                        <% if (gritem.type === 9) { %>
+                            <section class="<%= gritem.imagepositiontext %>" data-collsectionid="<%- gritem.collsectionid %>"  data-spras="<%- gritem.spras %>"  data-counter="<%- gritem.counter %>">
+                                <% if (gritem.header !== null ) { %>
+                                    <div>
+                                        <h3><%- gritem.header %></h3>
+                                    </div>
+                                <% } %>
+                                <% if (gritem.text !== null ) { %>
+                                    <div class="<%= gritem.class %>">
+                                        <%- gritem.text %>
+                                    </div>
+                                <% } %>
+                            </section>
+                        <% }  %>
+                    <% }); %>
+                    <% };  %>
+                </div>
+            </section>
+        <% }; %> 
+    <% }); %>
+</main>
+
+<footer>
+    <%- include('../partials/footer'); %>
+</footer>
+
+</body>
+</html>

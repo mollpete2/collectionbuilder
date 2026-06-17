@@ -1,0 +1,101 @@
+
+<%  var cnttitle = 0;
+    %>    
+ <div id="groupframe" class="group_frame" data-cnttitle="<%- cnttitle %>">
+    <% if (titles) { %>
+        <% titles.forEach(function(item){ %>
+            <% cnttitle = cnttitle + 1; %> 
+                <form id="titleform_<%- cnttitle %>" class="titleform" method="POST" data-titlecnt="<%- cnttitle %>">
+                    <div class="accheader">
+                        <span class="accheader_arrow"></span>
+                        <div class="accheader_content">
+                            <span class="accheader_gri_id"><%- collid %></span>
+                            <span class="accheader_gri_spras" id="accheaderspras_<%- cnttitle %>"><%- item.spras %></span>
+                            <span class="accheader_gri_title" id="accheadertitle_<%- cnttitle %>"><%- item.collectionlistfield_titlespan %></span>
+                        </div>
+                    </div>    
+                    <div class="title_frame" id="title_frame_<%- cnttitle %>" data-mode="update" data-collectionid="<%- collid %>" data-spras="<%- item.spras %>" data-db="1">   
+                        <div class="gri_titlebuttons titlebuttonframe_<%- cnttitle %>">
+                            <span>
+                                <button type="button" class="savebutton titlebutton" name="save_title_<%- cnttitle %>" onclick="updatetitle('titleform_<%- cnttitle %>','<%- cnttitle %>','<%- item.spras %>')" disabled>
+                                    <img  class="titlebuttons" src="/assets/images/diskette_1.svg" width="48px" height="48px">
+                                </button>
+                            </span> 
+                            <span>
+                                <button type="button" class="cancelbutton titlebutton" name="cancel_title_<%- cnttitle %>" onclick="restoretitlefields(<%- cnttitle %>)" disabled>
+                                    <img class="titlebuttons" name="cancel_title_<%- cnttitle %>" src="/assets/images/cancel_button_1.svg" width="48px" height="48px">
+                                </button>
+                            </span> 
+                            <span>
+                                <button type="button" class="copybutton titlebutton" id="copy_title_<%- cnttitle %>" data-count="<%- cnttitle %>">
+                                    <img  src="/assets/images/copysheet1.svg" width="48px" height="48px">
+                                </button>
+                            </span> 
+                            <span>
+                                <button type="button" class="updatebutton titlebutton" name="update_title_<%- cnttitle %>" onclick="maketitlefieldseditable(<%- cnttitle %>)" >
+                                    <img src="/assets/images/bleistift_2.svg" width="48px" height="48px">
+                                </button>
+                            </span> 
+                            <span>
+                                <button type="button" class="deletebutton titlebutton" name="delete_title_<%- cnttitle %>" onclick="deletetitle(<%- cnttitle %>,<%- item.spras %>)">
+                                    <img class="textbuttons" name="delete_title_<%- cnttitle %>" src="/assets/images/muelleimer.svg" width="48px" height="48px">
+                                </button>
+                            </span> 
+                        </div>
+                        <div class="gri_collectionid">
+                            <label for="collectionid">Collection Id: </label>
+                            <input name="collectionid" id="collectionid_<%- cnttitle %>" type="text" value="<%- item.collectionId %>" class="keyfieldid" readonly>
+                        </div>
+                        <div class="gri_sprasid">
+                            <label for="titlespras">Language Id: </label>
+                            <select name="titlespras" id="titlespras_<%- cnttitle %>" class="keyfield" value="<%- item.spras %>" disabled>
+                                <option value="0">Sprache:</option>
+                                <% selspras.forEach(function(sellang) { %>
+                                    <% if (sellang.id === item.spras){ titlespras = item.spras %>
+                                        <option value="<%- sellang.id %>" selected ><%- sellang.spras %></option> 
+                                    <% } else { %> <option value="<%- sellang.id %>" ><%- sellang.spras %></option> 
+                                    <% }; %>
+                                <% }); %> 
+                            </select>
+                            <!-- <input type="hidden" name="titlespras" value="<%- titlespras %>"> -->
+                        </div>
+                        <div class="gri_title">
+                            <label for="title">Titel: </label>
+                            <input name="title" id="title_<%- cnttitle %>" class="editable" type="text" value="<%- item.title %>" readonly>
+                        </div>
+                        <div class="gri_folioisvideo">
+                            <label for="folioisvideo">Video: </label>
+                            <input name="folioisvideo" id="folioisvideo_<%- cnttitle %>" class="editable checkbox" type="checkbox" onclick='handleClick(this);' value="<%- item.folioisvideo %>" <% if (item.folioisvideo === 1) { %>checked <% }; %> inert>
+                        </div>
+                        <div class="gri_foliobackgroundimage">
+                            <label for="foliobackgroundimage">Folio Background Image: </label>
+                            <div class="search-container">
+                                <input name="foliobackgroundimage" id="foliobackgroundimage_<%- cnttitle %>" class="editable search-box" placeholder="Search For a Image.." type="text" value="<%- item.foliobackgroundimage %>" readonly><span></span>
+                                <input type="file" class="search-button titlebutton editable" id="searchbutton_<%- cnttitle %>" readonly disabled>
+                            </div>
+                        </div>
+                        <div class="gri_imgcss">
+                            <label for="imgcss">BGr.Image CSS: </label>
+                            <div class="inputbutton">
+                                <input name="imgcss" id="imgcss_<%- cnttitle %>" class="editable" type="text" value='<%- item.imgcss %>' readonly>
+                                <button class="search-button titlebutton getcssbutton" type="button" id="getcssbutton_<%- cnttitle %>" disabled data-field="imgcss_<%- cnttitle %>" data-counter="<%- cnttitle %>">
+                                    <img  src="/assets/images/search01.svg" width="24px" height="24px">
+                                </button>
+                            </div>
+                        </div>
+                    </div> 
+                </form>     
+        <% }); %>
+    <% } %>
+</div> 
+<script>
+    $( function() {
+        $( "#groupframe" ).accordion({
+            heightStyle: "content",
+            header: ".accheader",
+            animate: 500,
+            active: false,
+            collapsible: true,
+        });
+    } );
+</script>

@@ -1,0 +1,171 @@
+/* Darstellungen für die Dialog-Box */
+
+dialog {
+	background: white;
+	border: 1px solid grey;
+	border-radius: 0 .5em .5em;
+	box-shadow: 0 0 15px 5px #888;
+	display: none;
+	padding: .5em 1em;
+	position: relative;
+	width: 100%;
+	z-index: 1002;
+}
+
+dialog[open] {
+	display: block;
+}
+
+@media (min-width: 30em) {
+	dialog {
+		position: absolute;
+        top: 30%;
+		margin-top: -10em;
+		left: 20%;
+		margin-left: -10em;
+		width: 50%;
+	}
+}
+/* Ebene zwischen Hintergrund und Dialog-Box, Pseudoelement noch nicht implementiert */
+
+dialog::backdrop,
+#backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(255, 255, 255, 0.8);
+}
+
+dialog .button-row {
+	text-align: center;
+}
+
+dialog .close {
+	position: absolute;
+	right: 3px;
+	top: 1px;
+	height: 2em;
+	cursor: pointer;
+	background-color: red;
+	color: white;
+	font-weight: bold;
+	font-size: 1.5em;
+	border-radius: 0 .5em .5em;
+}
+
+dialog [name="ok"] {
+	background: #0b0;
+	border-radius: 0 .5em .5em;
+	color: white;
+	font-weight: bold;
+	font-size: 1.5em;
+}
+
+dialog [name="cancel"] {
+	background: #f00;
+	border-radius: 0 .5em .5em;
+	color: white;
+	font-weight: bold;
+	font-size: 1.5em;
+}
+
+dialog > ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+dialog textarea {
+	height: 4em;
+	width: 100%;
+}
+
+.button-row {
+  display: flex;
+  flex-direction: row;
+  padding-top: 10px;
+}
+
+dialog p {
+	display: flex;
+	flex-direction: column;
+}
+
+dialog {
+    border: none;
+}
+
+dialog ul {
+	list-style: none;
+	padding-left: 0;
+}
+
+dialog ul li label {
+	padding-left: 1em;
+}
+
+.fieldbox {
+	margin-bottom: 5px;
+	display: grid;
+	grid-template-columns: 30% 50%;
+	grid-template-areas: "label input";
+}
+
+.gri_label {
+	grid-area: label;
+}
+
+.gri_input {
+	grid-area: input;
+}
+
+.fieldboxgrad {
+	display: grid;
+	grid-template-columns: 25% 25% 12% 12%;
+	grid-template-areas: "header header header header"
+						 "art direction colfrom colto";
+	border: solid 1px;
+	padding: 5px;
+}
+
+.gri_gradheader {
+	grid-area: header;
+	margin-bottom: 5px;
+}
+
+.gri_art {
+	display: flex;
+	flex-direction: column;
+	grid-area: art;
+	padding-right: 5%;
+}
+
+.gri_direction {
+	display: flex;
+	flex-direction: column;
+	grid-area: direction;
+	padding-right: 5%;
+}
+
+.gri_colfrom {
+	display: flex;
+	flex-direction: column;
+	grid-area: colfrom;
+	padding-right: 5%;
+}
+
+.gri_colto {
+	display: flex;
+	flex-direction: column;
+	grid-area: colto;
+	padding-right: 5%;
+}
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}

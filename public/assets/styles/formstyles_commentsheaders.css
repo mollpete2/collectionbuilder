@@ -1,0 +1,90 @@
+.content_frame {
+    min-height: 50vh;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: 25% 5% 6% 18% 18% 5% 3% 4% 5%;
+    grid-template-areas: "collid sectid authorid typeid styleid sprasid gruppe sequence buttons"
+                         "text text text text text text text text text";
+    align-items: center;
+    gap: 1em;
+}
+
+
+.form label {
+    font-size: 60%;
+}
+
+.form input {
+    width: 100%;
+}
+
+.form select {
+    width: 100%;
+}
+
+.form textarea {
+    width: 100%;
+    height: 10vw;
+}
+
+.formbutton {
+    background: none;
+    border: none;
+}
+
+.formbutton:not(:disabled){
+    cursor: pointer;
+}
+
+.formbutton:disabled {
+    opacity: .2;
+}
+
+.grid_collid {
+    grid-area: collid;
+}
+
+.grid_sectid {
+    grid-area: sectid;
+}
+.grid_authorid {
+    grid-area: authorid;
+}
+.grid_sprasid {
+    grid-area: sprasid;
+}
+
+.grid_gruppe {
+    grid-area: gruppe;
+}
+
+.grid_sequence {
+    grid-area: sequence;
+}
+
+.grid_typeid {
+    grid-area: typeid;
+}
+
+.grid_styleid {
+    grid-area: styleid;
+}
+
+.grid_text {
+    grid-area: text;
+}
+
+.buttons {
+    margin-top: 1vw;
+}
+
+
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}

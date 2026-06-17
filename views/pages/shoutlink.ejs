@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head'); %>
+    <link href="/styles/forms_general.css" type="text/css" rel="stylesheet"> 
+    <link href="/styles/formstyles_shoutlinks.css" type="text/css" rel="stylesheet"> 
+    <script type="text/javascript" src="/javascripts/formroutines_generals.js"></script>
+    <script type="text/javascript" src="/javascripts/formroutines_shoutlink.js"></script>
+</head>
+<body class="container">
+
+<header>
+    <%- include('../partials/header'); %>
+    <div class="head1">Zitat aus The-Shout.com holen</div>
+</header>
+
+<main>
+    <div class="sub-menu">
+        <button class="submenubutton">
+            <a href="/listcollsects/<%- collid %>">zurück zur Listansicht</a>
+        </button> 
+    </div>
+    <form id="getshoutlinkform" method='POST'> 
+        <input name='collection' type='text' style='width: 5rem;' value='<%- collid %>'> 
+        <input name='sprache' type='text' style='width: 5rem;' value='en' > 
+        <input name='link' type='text' style='width: 40rem;'>
+        <div class="buttons">
+            <!-- <button type="submit" name="action" value="/getshoutlink">Send and Return</button>  -->
+            <button type="button" class="savebutton shoutlink" name="save_shoutlink" onclick="getshoutlink('EDIT')" title="Holt Zitat mit Weiterleitung zur Bearbeitung">
+                <img  src="/assets/images/diskette_redirect.svg" width="48px" height="48px">
+            </button>
+            <button type="button" class="savebutton shoutlink" name="save_shoutlink" onclick="getshoutlink()" title="Holt Zitat und bleibt auf der Maske" >
+                <img  src="/assets/images/diskette_1.svg" width="48px" height="48px">
+            </button>
+        </div>
+    </form>
+    <div></div>
+</main>
+
+<footer>
+    <!-- <%- include('../partials/footer'); %> -->
+</footer>
+
+</body>
+</html>

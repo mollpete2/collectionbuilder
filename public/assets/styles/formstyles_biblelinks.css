@@ -1,0 +1,85 @@
+.contentholder {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.buttonbibleform {
+    display: flex;
+    gap: 1rem;
+}
+
+.bibelformular {
+    display: grid;
+    grid-template-columns: 4% 4% 20% 17% 4% 4% 4%;
+    grid-template-areas: "collid spras bibles books chapters versefr verseto"
+                         "buttons buttons . .  . . .";
+    gap:1rem;
+    align-items: flex-end;  
+  }
+  
+  .bibelformular > .inputfield {
+      display: flex;
+      flex-direction: column;
+  }
+  
+  .bibelformular input, .bibelformular button {
+      font-size: 70%;
+  }
+  
+  .bibelformular label {
+      font-size: 50%;
+  }
+  
+  .bibelformular button {
+    padding: 5px 5px;
+  }
+
+  .grid_area_collid {
+    grid-area: collid;
+  }
+
+  .grid_area_spras {
+    grid-area: spras;
+  }
+
+  .grid_area_bibles {
+    grid-area: bibles;
+  }
+
+  .grid_area_books {
+    grid-area: books;
+  }
+
+  .grid_area_chapters {
+    grid-area: chapters;
+  }
+
+  .grid_area_versefr {
+    grid-area: versefr;
+  }
+
+  .grid_area_verseto {
+    grid-area: verseto;
+  }
+
+  .grid_area_buttons {
+    grid-area: buttons;
+  }
+
+  .buttons {
+    margin-top: 1vw;
+}
+
+.buttons > .biblelink {
+    border: none;
+    background: none;
+}
+
+
+
+@media (min-width: 576px) {}
+@media (min-width: 768px) {}
+@media (min-width: 992px) {}
+@media (min-width: 1200px) {}
+@media (min-width: 1400px) {}
